@@ -35,6 +35,9 @@ Paths below are relative to this skill directory.
 python3 ../../tools/ck_rules.py lint --rules ../../rules/prose-defensive.yaml ../../rules/prose-ai-tone.yaml ../../rules/latex-forbidden.yaml --input <paper.tex|paper.txt>
 python3 ../../tools/ck_rules.py checklist --rules rules/presubmit-gate.yaml --emit > answers.json
 python3 ../../tools/ck_rules.py checklist --rules rules/presubmit-gate.yaml --answers answers.json
+# independent read-only reviewer subagent (no authoring history) fills status + evidence with location tags
+python3 ../../tools/ck_rules.py checklist --rules ../../rules/prose-review.yaml --config ck.config.json --emit > review.json
+python3 ../../tools/ck_rules.py checklist --rules ../../rules/prose-review.yaml --config ck.config.json --answers review.json
 ```
 
 ## References

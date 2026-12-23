@@ -75,6 +75,11 @@ def main() -> int:
                     errors.append(f"{rel}: {rid} bad regex: {exc}")
             if kind == "checklist" and rule.get("verify", "inspection") not in ("inspection", "user"):
                 errors.append(f"{rel}: {rid} verify must be inspection or user")
+        if data.get("evidence_pattern"):
+            try:
+                re.compile(data["evidence_pattern"])
+            except re.error as exc:
+                errors.append(f"{rel}: bad evidence_pattern: {exc}")
         if not seen:
             errors.append(f"{rel}: no rules")
         if f.name not in corpus:

@@ -38,6 +38,9 @@ python3 ../../tools/ck_rules.py checklist --rules rules/paper-hard-rules.yaml --
 python3 ../../tools/ck_rules.py checklist --rules rules/paper-hard-rules.yaml --answers answers.json
 python3 ../../tools/ck_rules.py checklist --rules rules/paper-verification.yaml --emit > answers.json
 python3 ../../tools/ck_rules.py checklist --rules rules/paper-verification.yaml --answers answers.json
+# independent read-only reviewer subagent (no authoring history) fills status + evidence with location tags
+python3 ../../tools/ck_rules.py checklist --rules ../../rules/prose-review.yaml --config ck.config.json --emit > review.json
+python3 ../../tools/ck_rules.py checklist --rules ../../rules/prose-review.yaml --config ck.config.json --answers review.json
 ```
 
 ## References

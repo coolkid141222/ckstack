@@ -32,6 +32,7 @@ ckstack contains original work and adapted third-party work. Licenses apply per 
 | `skills/ck-rebuttal` | `others/rebuttal-guidance` |
 | `skills/ck-vibe` | `skills/vibe-research-workflow` |
 | `rules/prose-ai-tone.yaml` | `skills/paper-polish/references/ai-tone-guardrails.md`, `skills/pre-submission-reviewer/references/forbidden-patterns.md` |
+| `rules/prose-review.yaml` (partly) | `skills/paper-writer/references/evidence-discipline.md`, paper-writer red flags, `ai-tone-guardrails.md` |
 | `rules/latex-forbidden.yaml` | `skills/pre-submission-reviewer/references/latex-rules.md` |
 | `tools/lint_skills.py` | `scripts/lint_skills.py`, `scripts/check_shared_sync.py` (rewritten) |
 | `docs/upstream/supervisor/handbook`, `handbook-en`, `assets` | `handbook`, `handbook-en`, `assets` |

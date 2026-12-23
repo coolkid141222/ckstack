@@ -155,6 +155,7 @@ def cmd_checklist(args) -> int:
         return 0
     answers = json.loads(Path(args.answers).read_text(encoding="utf-8"))
     by_id = {a["id"]: a for a in answers.get("answers", [])}
+    evidence_rx = re.compile(rf["evidence_pattern"]) if rf.get("evidence_pattern") else None
     problems = []
     for r in items:
         a = by_id.get(r["id"])
@@ -165,6 +166,8 @@ def cmd_checklist(args) -> int:
             problems.append(f"{r['id']}: status must be pass/fail/na")
         elif a["status"] != "na" and not str(a.get("evidence", "")).strip():
             problems.append(f"{r['id']}: evidence required")
+        elif a["status"] != "na" and evidence_rx and not evidence_rx.search(str(a["evidence"])):
+            problems.append(f"{r['id']}: evidence must cite a location matching {rf['evidence_pattern']}")
         elif a["status"] == "fail" and SEVERITY_ORDER.get(r.get("severity", "major"), 2) >= 2:
             problems.append(f"{r['id']}: FAIL ({r.get('severity', 'major')}) {r['check']}")
     for p in problems:

@@ -51,6 +51,7 @@ cp -R /tmp/ckstack/skills/* ~/.agents/skills/
 | `rules/delivery-route.yaml` | Picks the pipeline: explicit format > `.docx` template (Word) > `.tex` template (LaTeX) > PDF without template (LaTeX) > ask |
 | `rules/prose-defensive.yaml` | Defensive prose, scope shrinking, unsolicited weaknesses (gated by `writing.allow_limitations`) |
 | `rules/prose-ai-tone.yaml` | AI-tone vocabulary, inflated claims, filler |
+| `rules/prose-review.yaml` | Semantic checklist answered by the independent reviewer subagent; evidence must cite locations |
 | `rules/latex-forbidden.yaml` | LaTeX source rules |
 | `rules/no-forced-tools.yaml` | Skills never mandate a specific tool or model |
 | `rules/skill-structure.yaml` | Second-level layout: `SKILL.md`, `rules/`, `scripts/`, `references/`, optional `assets/`, `examples/`, `LICENSE` |
