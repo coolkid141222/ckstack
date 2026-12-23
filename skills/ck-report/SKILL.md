@@ -24,6 +24,9 @@ Read `<workspace>/ck.config.json` (created by `ck-create`):
   template is provided, follow its chapter structure first.
 - `writing.allow_limitations` (default `false`): state what was built, measured,
   and achieved; omit self-rebuttal or limitations sections unless `true`.
+- `writing.allow_refs` (default `false`): lab, course-design, and engineering
+  reports omit a References section and `[1]` citation markers by default; add
+  references only when `writing.allow_refs: true`.
 - `writing.math_density`: `minimal` | `standard` | `formal`.
 
 ## Four Roles & Pre-Start Alignment

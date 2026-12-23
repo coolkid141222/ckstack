@@ -31,13 +31,13 @@ rules:
     check: Conclusion synthesizes overall meaning and engineering/research value beyond restating the summary.
   - id: RG09
     severity: major
-    check: Appendix contains references or concise supplements only (never raw data-table dumps) and stays within 10% of main body length.
+    check: References section is omitted unless writing.allow_refs is true; any optional appendix stays within 10% of main body length and never dumps raw data tables.
   - id: RG10
     severity: minor
     check: Multi-chapter or parallel-drafted reports were checked for chapter length balance and consistent bold-emphasis density.
   - id: RG11
     severity: major
-    check: Planned figures follow chart-selection.md (zero-baseline Y-axis, negative values below zero, appropriate chart type, source/N line).
+    check: Charts follow chart-selection.md — zero top/bottom titles, captions, footnotes, or removable text inside the image (keep only essential axis labels, units, ticks, and minimal legend/values); numbering, titles, and source/N notes live in Word/LaTeX captions outside the image, with zero-baseline Y-axis and negative values below zero.
   - id: RG12
     severity: major
     only_if_config: writing.allow_limitations

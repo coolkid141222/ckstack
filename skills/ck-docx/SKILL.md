@@ -57,5 +57,7 @@ anti-defensive auditing live in `ck-writing`.
   on header/footer/`PAGE` runs, odd/even double-sided headers & outer-edge page
   numbers, centered H1/captions/figures, zero blank pages, zero Markdown syntax
   or `▪`/`•`/`●` bullet dots.
-- **Figures**: embed final raster/vector figures produced by `ck-figure` with
-  no duplicated titles inside the image border.
+- **Figures**: embed final figures with **zero top/bottom titles, subtitles,
+  captions, footnotes, or removable text inside the image** (data plots keep
+  only essential axis labels, units, ticks, and minimal legend/values); place
+  all figure numbering, titles, and source/N notes in centered Word captions.

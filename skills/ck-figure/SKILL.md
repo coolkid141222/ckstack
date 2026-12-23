@@ -51,7 +51,8 @@ Curated references (from `Azhi-ss/academic-figure-skills`, MIT):
    into `run/layout.json` and run `layout_guard.py run/clean_bg.png run/layout.json --strict`.
 4. **Vector Text & Math Overlay**: dispatch according to `figure.overlay.mode`
    (`vector-editor` -> `compose_drawio.py`, `slides` -> `compose_pptx.py`,
-   `svg` -> `compose_svg.py`) with zero titles outside the graphic border.
+   `svg` -> `compose_svg.py`) with zero top/bottom titles, captions, or footnotes
+   inside the image (keep only strictly necessary in-graphic labels).
 5. **Independent Visual Audit** (`../../rules/agent-dispatch.yaml` `visual-audit`):
    verify `clean_bg` is text-free, dimensions match, and final rendered PNG has
    zero overlap, crisp CJK typography, and accurate formulas.
