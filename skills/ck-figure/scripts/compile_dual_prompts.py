@@ -120,7 +120,7 @@ def compile_prompts(plan: dict, cfg: dict | None, out_dir: str) -> None:
         })
 
     for idx, f_item in enumerate(formulas, 1):
-        slot = f"F{idx}"
+        slot = str(f_item.get("id") or f"F{idx}")
         fx, fy, fw, fh = float(f_item.get("x", 0.35)), float(f_item.get("y", 0.78)), float(f_item.get("w", 0.30)), float(f_item.get("h", 0.08))
         placement = f_item.get("placement", "below target node").strip()
         slot_lines.append(f"{slot} ({placement})")

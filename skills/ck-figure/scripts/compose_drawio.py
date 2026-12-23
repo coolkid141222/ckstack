@@ -15,22 +15,31 @@ import subprocess
 import sys
 
 
-def _detect_png_size(png_path: str) -> tuple[int, int]:
-    with open(png_path, "rb") as f:
+def _detect_image_meta(img_path: str) -> tuple[int, int, str]:
+    with open(img_path, "rb") as f:
         hdr = f.read(24)
     if hdr[:8] == b"\x89PNG\r\n\x1a\n":
         w = int.from_bytes(hdr[16:20], "big")
         h = int.from_bytes(hdr[20:24], "big")
-        return w, h
-    return 1400, 720
+        return w, h, "image/png"
+    try:
+        from PIL import Image
+        with Image.open(img_path) as im:
+            w, h = im.size
+            fmt = (im.format or "PNG").upper()
+            mime = "image/jpeg" if fmt in ("JPEG", "JPG") else f"image/{fmt.lower()}"
+            return w, h, mime
+    except Exception:
+        return 1344, 756, "image/png"
 
 
 def build_drawio_xml(layout: dict, layout_dir: str) -> str:
     bg_rel = layout.get("background", "clean_bg.png")
     bg_path = bg_rel if os.path.isabs(bg_rel) else os.path.join(layout_dir, bg_rel)
 
+    bg_mime = "image/png"
     if os.path.isfile(bg_path):
-        ref_w, ref_h = _detect_png_size(bg_path)
+        ref_w, ref_h, bg_mime = _detect_image_meta(bg_path)
     else:
         ref_w = int(layout.get("ref_width") or 1344)
         ref_h = int(layout.get("ref_height") or 756)
@@ -48,7 +57,7 @@ def build_drawio_xml(layout: dict, layout_dir: str) -> str:
         b64 = base64.b64encode(open(bg_path, "rb").read()).decode("ascii")
         img_style = (
             f"shape=image;verticalLabelPosition=bottom;verticalAlign=top;imageAspect=0;aspect=fixed;"
-            f"image=data:image/png,{b64};movable=0;resizable=0;rotatable=0;deletable=0;locked=1;"
+            f"image=data:{bg_mime},{b64};movable=0;resizable=0;rotatable=0;deletable=0;locked=1;"
         )
         cells.append(
             f'        <mxCell id="bg_img" value="" style="{img_style}" vertex="1" parent="bg_layer">'
