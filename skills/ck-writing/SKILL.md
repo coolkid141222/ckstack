@@ -30,12 +30,12 @@ and prose gates via executable Python tools + an independent reviewer subagent.
    python3 scripts/lint_docx.py report.docx --extract-text /tmp/report_plain.txt
    ```
    Optional flags: `--allow-color`, `--allow-abstract`, `--allow-refs`, `--allow-limitations`, `--skip-cover-check`, `--fonts "..."`, `--json`.
-2. **Layer-2 Independent Anti-Defensive Subagent Audit** (mandatory):
-   - Launch a **fresh, read-only subagent** (zero authoring history) with ONLY `/tmp/report_plain.txt`.
-   - Prompt it to flag EVERY sentence exhibiting:
+2. **Layer-2 Independent Anti-Defensive & Quality Subagent Audit** (mandatory):
+   - Launch a **fresh, read-only subagent** (zero authoring history) with `/tmp/report_plain.txt` and direct references ported verbatim from `HKUSTDial/Supervisor-Skills` (`./references/ai-tone-guardrails.md`, `./references/forbidden-patterns.md`, `./references/evidence-discipline.md`, `./references/prose-delivery.md`).
+   - Flag EVERY sentence violating:
      1. **Writing what was NOT done / scope-shrinking / disclaimers** (`不声称`, `不包括`, `不涵盖`, `仅作演示`, `不保证`, responsibility dodging);
-     2. **Unsolicited weaknesses, limitations, or self-deprecation** (default: **highlight strengths and what was built; NEVER write weaknesses/limitations unless the author explicitly requested them**);
-     3. **Subtle defensive hedging or AI filler** that regex missed.
+     2. **Unsolicited weaknesses, limitations, or self-deprecation** (default: **highlight strengths and what was built; NEVER write weaknesses/limitations unless the author explicitly requested them** — overrides upstream limitation reminders);
+     3. **Ported HKUST writing guardrails**: AI-tone signals, inflated claims without L1 evidence, fabricated specifics, placeholder tags, or internal scaffolding leakage.
    - Require output rows: `Location | Original Quote | Issue Type | Direct Positive Rewrite`. Fix every flagged item and re-run Step 1.
 3. **Visual Page Spot-Check**:
    ```bash

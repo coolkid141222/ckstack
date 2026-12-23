@@ -71,7 +71,9 @@ DEFENSIVE_PATTERNS: list[tuple[str, str]] = [
     ("ai_cliche", r"智能化浪潮|数字化浪潮"),
     ("ai_cliche", r"坚实基石|深度赋能|闭环支撑|全方位赋能"),
     ("ai_cliche", r"综上所述|由此可见"),
-    ("placeholder", r"附上代码|把[A-Z]\d+-[A-Z]\d+补上|XXXXXX|\bTODO\b|\bTBD\b"),
+    ("hkust_inflated_cn", r"碾压|遥遥领先|颠覆性|前所未有"),
+    ("hkust_ai_tone_en", r"\b(delve|tapestry|testament|groundbreaking|unprecedented|pave the way for|at its essence|stands as a testament)\b"),
+    ("placeholder", r"附上代码|把[A-Z]\d+-[A-Z]\d+补上|XXXXXX|\bTODO\b|\bTBD\b|citation needed|to be verified|to be confirmed"),
 ]
 
 LIMITATION_PATTERNS: list[tuple[str, str]] = [
