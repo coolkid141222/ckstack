@@ -1,0 +1,35 @@
+id: presubmit-gate
+version: 1
+kind: checklist
+description: Review integrity gate (adapted from pre-submission-reviewer).
+consumers:
+- ck-presubmit
+rules:
+- id: PG01
+  check: Every finding quotes specific text from the submitted material.
+  verify: inspection
+  severity: major
+- id: PG02
+  check: Every CRITICAL finding has a concrete fix.
+  verify: inspection
+  severity: critical
+- id: PG03
+  check: No fabricated quotes; only text present in the material.
+  verify: inspection
+  severity: critical
+- id: PG04
+  check: Severities follow CRITICAL/MAJOR/MINOR; nothing is CRITICAL for taste.
+  verify: inspection
+  severity: major
+- id: PG05
+  check: Grammar findings cite a rule from references/grammar-rules.md.
+  verify: inspection
+  severity: major
+- id: PG06
+  check: Pattern scans (prose-ai-tone, prose-defensive, latex-forbidden) ran on the full text, not a sample.
+  verify: inspection
+  severity: major
+- id: PG07
+  check: Final score matches counts; 9-10 requires zero CRITICAL and at most two MAJOR.
+  verify: inspection
+  severity: major

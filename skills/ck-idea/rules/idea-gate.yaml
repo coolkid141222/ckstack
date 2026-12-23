@@ -1,0 +1,35 @@
+id: idea-gate
+version: 1
+kind: checklist
+description: Idea evaluation integrity gate (adapted from idea-evaluator).
+consumers:
+- ck-idea
+rules:
+- id: IG01
+  check: Every dimension score cites evidence from the stated contribution.
+  verify: inspection
+  severity: major
+- id: IG02
+  check: Feasibility references the user's stated resources.
+  verify: inspection
+  severity: major
+- id: IG03
+  check: Novelty cites specific prior work or is labelled for literature check.
+  verify: inspection
+  severity: major
+- id: IG04
+  check: Fatal flaws are specific and actionable.
+  verify: inspection
+  severity: major
+- id: IG05
+  check: Verdict matches scores; Strong Accept needs two dimensions at 8+ and zero CRITICAL flaws.
+  verify: inspection
+  severity: major
+- id: IG06
+  check: Paradigm-shift claim names the probing question answered positively.
+  verify: inspection
+  severity: major
+- id: IG07
+  check: Lifecycle prediction is reasoned from the field's recent pace.
+  verify: user
+  severity: minor

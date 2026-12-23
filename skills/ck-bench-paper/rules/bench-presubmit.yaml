@@ -1,0 +1,286 @@
+id: bench-presubmit
+version: 1
+kind: checklist
+description: Benchmark paper pre-submission checklist, extracted item by item from references/checklist.md.
+source: references/checklist.md
+consumers:
+- ck-bench-paper
+rules:
+- id: BP01
+  section: Introduction Checklist
+  check: '**Running Example (Figure 1)**: A carefully designed figure illustrating the evaluation gap
+    with a concrete example?'
+  verify: inspection
+  severity: major
+- id: BP02
+  section: Introduction Checklist
+  check: '**Evaluation Gap**: Key blind spots of existing benchmarks clearly stated (≤3 points, specific
+    not vague)?'
+  verify: inspection
+  severity: major
+- id: BP03
+  section: Introduction Checklist
+  check: '**Benchmark Comparison (Table 1)**: Comparison with ≥5 existing benchmarks across key dimensions?'
+  verify: inspection
+  severity: major
+- id: BP04
+  section: Introduction Checklist
+  check: '**Research Questions**: 2-3 RQs explicitly stated?'
+  verify: inspection
+  severity: major
+- id: BP05
+  section: Introduction Checklist
+  check: '**Design Considerations**: Design rationale and key choices explained (WHY, not just WHAT)?'
+  verify: inspection
+  severity: major
+- id: BP06
+  section: Introduction Checklist
+  check: '**Contributions**: 2-4 contributions listed, each aligned with an RQ and a paper section?'
+  verify: inspection
+  severity: major
+- id: BP07
+  section: Introduction Checklist
+  check: '**Narrative Flow**: Background → Gap → Our Solution → Preview Findings → Contributions?'
+  verify: inspection
+  severity: major
+- id: BP08
+  section: Introduction Checklist
+  check: '**Concrete Numbers**: Scale, model count, and key metrics mentioned in the Introduction?'
+  verify: inspection
+  severity: major
+- id: BP09
+  section: Benchmark Section Checklist
+  check: '**Design Goals**: G1-G4 (or custom goals) explicitly stated with strategies?'
+  verify: inspection
+  severity: major
+- id: BP10
+  section: Benchmark Section Checklist
+  check: '**Task Scope**: Clear boundary of what IS and IS NOT evaluated, with reasons for exclusions?'
+  verify: inspection
+  severity: major
+- id: BP11
+  section: Benchmark Section Checklist
+  check: '**Pipeline Figure (Figure 2)**: A clear construction pipeline flowchart with steps, data counts,
+    and quality gates?'
+  verify: inspection
+  severity: major
+- id: BP12
+  section: Benchmark Section Checklist
+  check: '**Pipeline Steps**: Every step has explicit input, operation, and output?'
+  verify: inspection
+  severity: major
+- id: BP13
+  section: Benchmark Section Checklist
+  check: '**Quality Control**: QC strategy described (inter-annotator agreement, expert review, validation
+    scores)?'
+  verify: inspection
+  severity: major
+- id: BP14
+  section: Benchmark Section Checklist
+  check: '**Dataset Statistics (Table 2)**: Comprehensive statistics presented (total count, per-split,
+    per-category)?'
+  verify: inspection
+  severity: major
+- id: BP15
+  section: Benchmark Section Checklist
+  check: '**Distribution Figures**: Taxonomy distribution, difficulty distribution, length distribution
+    visualized?'
+  verify: inspection
+  severity: major
+- id: BP16
+  section: Benchmark Section Checklist
+  check: '**Data Examples**: 2-3 representative examples shown as a figure?'
+  verify: inspection
+  severity: major
+- id: BP17
+  section: Benchmark Section Checklist
+  check: '**Taxonomy Coverage**: Data distribution covers all taxonomy categories with reasonable balance?'
+  verify: inspection
+  severity: major
+- id: BP18
+  section: Experiment Section Checklist
+  check: '**Model Coverage**: Baselines span open/closed source, multiple scales, different architectures
+    (≥10 models)?'
+  verify: inspection
+  severity: major
+- id: BP19
+  section: Experiment Section Checklist
+  check: '**Overall Performance Table (Table 3)**: Comprehensive table with all models × all metrics,
+    best/second-best marked?'
+  verify: inspection
+  severity: major
+- id: BP20
+  section: Experiment Section Checklist
+  check: '**Fine-grained Analysis**: Multi-dimensional analysis beyond overall scores, organized by RQ?'
+  verify: inspection
+  severity: major
+- id: BP21
+  section: Experiment Section Checklist
+  check: '**Error Taxonomy**: Analysis of WHAT types of mistakes models make (not just accuracy numbers)?'
+  verify: inspection
+  severity: major
+- id: BP22
+  section: Experiment Section Checklist
+  check: '**Human vs. Model**: Human performance baseline included? (Mark N/A with reason if genuinely
+    not applicable)'
+  verify: inspection
+  severity: major
+- id: BP23
+  section: Experiment Section Checklist
+  check: '**Case Studies**: 2-4 qualitative examples showing concrete model success/failure?'
+  verify: inspection
+  severity: major
+- id: BP24
+  section: Experiment Section Checklist
+  check: '**Finding X Summaries**: Key insights extracted and bold-highlighted after each major analysis?'
+  verify: inspection
+  severity: major
+- id: BP25
+  section: Experiment Section Checklist
+  check: '**Research Opportunities**: Future directions discussed, grounded in the Findings?'
+  verify: inspection
+  severity: major
+- id: BP26
+  section: Structure & Completeness Checklist
+  check: '**Logical Thread**: Paper follows Gap → Benchmark → Evaluation → Insights → Opportunities?'
+  verify: inspection
+  severity: major
+- id: BP27
+  section: Structure & Completeness Checklist
+  check: '**Open Source**: Code and data released (or will be)? Link in Abstract or Contributions?'
+  verify: inspection
+  severity: major
+- id: BP28
+  section: Structure & Completeness Checklist
+  check: '**Data Hosting**: Dataset hosted on a dedicated platform (Hugging Face, Kaggle, OpenML, Dataverse),
+    accessible without emailing authors?'
+  verify: inspection
+  severity: major
+- id: BP29
+  section: Structure & Completeness Checklist
+  check: '**License**: Explicit license specified for both code and data?'
+  verify: inspection
+  severity: major
+- id: BP30
+  section: Structure & Completeness Checklist
+  check: '**Limitations**: Honest discussion of benchmark limitations and scope restrictions?'
+  verify: inspection
+  severity: major
+- id: BP31
+  section: Structure & Completeness Checklist
+  check: '**Ethics**: Discussion of potential harms, biases, PII exposure, informed consent, and responsible-use
+    guidelines?'
+  verify: inspection
+  severity: major
+- id: BP32
+  section: Structure & Completeness Checklist
+  check: '**Datasheet / Data Card**: Structured documentation of collection process, intended use, and
+    limitations included (in appendix or supplementary)?'
+  verify: inspection
+  severity: major
+- id: BP33
+  section: Structure & Completeness Checklist
+  check: '**Related Work**: Systematic comparison with existing work, including a comparison table?'
+  verify: inspection
+  severity: major
+- id: BP34
+  section: Structure & Completeness Checklist
+  check: '**Appendix**: Supplementary material includes full results, annotation guidelines, more examples,
+    prompts used?'
+  verify: inspection
+  severity: major
+- id: BP35
+  section: Structure & Completeness Checklist
+  check: '**Reproducibility**: Enough detail for another team to reproduce construction and experiments?
+    Executable evaluation script provided?'
+  verify: inspection
+  severity: major
+- id: BP36
+  section: Structure & Completeness Checklist
+  check: '**Statistical Rigor**: Multiple evaluation runs reported with mean ± std? Statistical significance
+    tests where appropriate?'
+  verify: inspection
+  severity: major
+- id: BP37
+  section: Structure & Completeness Checklist
+  check: '**Contamination Mitigation**: Strategy to prevent training data leakage documented?'
+  verify: inspection
+  severity: major
+- id: BP38
+  section: Structure & Completeness Checklist
+  check: '**Maintenance Plan**: Who will maintain the benchmark? Feedback channels? Update/retirement
+    criteria?'
+  verify: inspection
+  severity: major
+- id: BP39
+  section: Structure & Completeness Checklist
+  check: '**Page Budget**: Paper fits within the venue''s page limit (main body)?'
+  verify: inspection
+  severity: major
+- id: BP40
+  section: Structure & Completeness Checklist
+  check: '**References**: All cited works verified and formatted per venue style?'
+  verify: inspection
+  severity: major
+- id: BP41
+  section: NeurIPS (Evaluations & Datasets track, renamed from D&B in 2026)
+  check: Evaluations & Datasets track selected (double-blind by default since 2026)?
+  verify: inspection
+  severity: major
+- id: BP42
+  section: NeurIPS (Evaluations & Datasets track, renamed from D&B in 2026)
+  check: NeurIPS paper checklist completed?
+  verify: inspection
+  severity: major
+- id: BP43
+  section: NeurIPS (Evaluations & Datasets track, renamed from D&B in 2026)
+  check: '**Croissant metadata file** included and validated? (Mandatory since 2025, missing/invalid Croissant
+    is grounds for desk rejection)'
+  verify: inspection
+  severity: critical
+- id: BP44
+  section: NeurIPS (Evaluations & Datasets track, renamed from D&B in 2026)
+  check: Data and code submitted in final form alongside the paper (NOT supplementary material since 2026)?
+  verify: inspection
+  severity: major
+- id: BP45
+  section: NeurIPS (Evaluations & Datasets track, renamed from D&B in 2026)
+  check: Supplementary material within size limits?
+  verify: inspection
+  severity: major
+- id: BP46
+  section: NeurIPS (Evaluations & Datasets track, renamed from D&B in 2026)
+  check: Anonymous submission (no author-identifying information)?
+  verify: inspection
+  severity: major
+- id: BP47
+  section: ICLR / ICML
+  check: Reproducibility form / checklist completed?
+  verify: inspection
+  severity: major
+- id: BP48
+  section: ICLR / ICML
+  check: Supplementary material within size limits?
+  verify: inspection
+  severity: major
+- id: BP49
+  section: ICLR / ICML
+  check: Anonymous submission?
+  verify: inspection
+  severity: major
+- id: BP50
+  section: ACL / EMNLP / NAACL
+  check: Limitations section present?
+  verify: inspection
+  severity: major
+  only_if_config: writing.allow_limitations
+- id: BP51
+  section: ACL / EMNLP / NAACL
+  check: Ethics statement present?
+  verify: inspection
+  severity: major
+- id: BP52
+  section: ACL / EMNLP / NAACL
+  check: ARR submission format followed?
+  verify: inspection
+  severity: major

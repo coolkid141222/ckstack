@@ -1,0 +1,39 @@
+id: paper-hard-rules
+version: 1
+kind: checklist
+description: Hard rules for every draft or polish pass (adapted from paper-writer/paper-polish).
+consumers:
+- ck-paper
+rules:
+- id: PH01
+  check: Every factual claim comes from user materials, verified retrieval, or number-free common knowledge.
+  verify: inspection
+  severity: critical
+- id: PH02
+  check: Delivered prose has zero bracketed placeholder tags.
+  verify: inspection
+  severity: critical
+- id: PH03
+  check: No concrete details the user did not provide (scenarios, mechanisms, magnitudes, identifiers).
+  verify: inspection
+  severity: critical
+- id: PH04
+  check: Claim strength never exceeds evidence strength.
+  verify: inspection
+  severity: major
+- id: PH05
+  check: Real results and planned results are phrased differently and never mixed.
+  verify: inspection
+  severity: major
+- id: PH06
+  check: Internal planning does not leak into the output.
+  verify: inspection
+  severity: major
+- id: PH07
+  check: Polish mode preserves the author's meaning; any meaning-changing edit is flagged.
+  verify: inspection
+  severity: critical
+- id: PH08
+  check: No weaknesses or limitations are added unless writing.allow_limitations is true.
+  verify: inspection
+  severity: major

@@ -1,0 +1,23 @@
+id: delivery-route
+version: 1
+kind: route
+description: Decide the writing pipeline from the assignment facts. First matching rule wins.
+consumers: [ck-create]
+pending_consumer: ck-create
+rules:
+  - id: DR1-explicit-word
+    when: {requirement.format: docx}
+    decision: {delivery.format: docx, pipeline: ck-docx}
+  - id: DR1-explicit-pdf-latex
+    when: {requirement.format: pdf, template.type: [null, tex]}
+    decision: {delivery.format: pdf, pipeline: ck-latex}
+  - id: DR1-explicit-pdf-word-template
+    when: {requirement.format: pdf, template.type: docx}
+    decision: {delivery.format: pdf, pipeline: ck-docx, export: pdf}
+  - id: DR2-docx-template
+    when: {template.type: docx}
+    decision: {delivery.format: docx, pipeline: ck-docx}
+  - id: DR3-tex-template
+    when: {template.type: tex}
+    decision: {delivery.format: pdf, pipeline: ck-latex}
+fallback: {delivery.format: ask, pipeline: ask}

@@ -1,0 +1,31 @@
+id: vibe-integrity
+version: 1
+kind: checklist
+description: AI-assisted research conduct rules (adapted from vibe-research-workflow behaviour guidelines).
+consumers:
+- ck-vibe
+rules:
+- id: VI01
+  check: 'AI is used only for permitted tasks: search, code support, language polish, mechanical work.'
+  verify: inspection
+  severity: major
+- id: VI02
+  check: Ideas, problems, design, conclusions and novelty claims stay owned by the user.
+  verify: user
+  severity: critical
+- id: VI03
+  check: 'Every AI output is verified: code tested, prose cross-checked, numbers traced to experiments.'
+  verify: inspection
+  severity: critical
+- id: VI04
+  check: No fabricated citations.
+  verify: inspection
+  severity: critical
+- id: VI05
+  check: No academic misconduct.
+  verify: user
+  severity: critical
+- id: VI06
+  check: Venue AI-disclosure rules are followed.
+  verify: user
+  severity: major

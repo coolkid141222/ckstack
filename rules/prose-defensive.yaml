@@ -1,0 +1,24 @@
+id: prose-defensive
+version: 1
+kind: pattern
+description: >-
+  Defensive prose, scope shrinking, responsibility dodging and unsolicited
+  weaknesses. Write what was built and its strengths; never volunteer what was
+  not done. Weakness rules are skipped only when writing.allow_limitations is true.
+consumers: [ck-writing, ck-paper, ck-intro, ck-presubmit, ck-latex]
+ignore_case: true
+rules:
+  - {id: PD-zh-hedge, severity: major, pattern: "值得注意的是|需要指出的是|需要特别说明的是|不可否认的是|在很大程度上|从工程实践的角度", fix: 删除铺垫，直接陈述事实。}
+  - {id: PD-zh-avoid, severity: major, pattern: "最大限度地避免", fix: 直接写采用的设计及其效果。}
+  - {id: PD-zh-not-claim, severity: major, pattern: "不声称|无意.{0,6}(证明|声称|替代)", fix: 删除；只写做了什么。}
+  - {id: PD-zh-not-cover, severity: major, pattern: "不包括|不涵盖|不覆盖", fix: 删除对未做内容的说明。}
+  - {id: PD-zh-disclaim, severity: major, pattern: "不构成|不保证|不承诺|不承担", fix: 删除免责表述。}
+  - {id: PD-zh-demo-only, severity: major, pattern: "仅作为.{0,8}(示例|演示|参考)|仅供参考|仅作演示", fix: 删除自我降级表述。}
+  - {id: PD-zh-constrained, severity: major, pattern: "尽管受限于|受限于.{0,12}(未|难以|无法)", fix: 改为陈述实际采用的方案。}
+  - {id: PD-en-not-claim, severity: major, pattern: "\\bwe (do not|don't|make no) claim\\b", fix: Delete; state what the work does.}
+  - {id: PD-en-scope, severity: major, pattern: "\\b(beyond|outside) the scope of\\b|\\bout of scope\\b", fix: Delete the scope disclaimer.}
+  - {id: PD-en-demo-only, severity: major, pattern: "\\bfor (illustrative|demonstration) purposes only\\b", fix: Delete the self-downgrade.}
+  - {id: PD-en-future, severity: major, pattern: "\\b(we )?leave .{0,40}\\bfor future work\\b", fix: Delete; do not list unfinished work.}
+  - {id: PD-en-knowledge, severity: major, pattern: "\\bto (the best of )?our knowledge\\b", fix: "Bind the claim to the exact benchmark, dataset or setting instead."}
+  - {id: PD-zh-weakness, severity: major, skip_if_config: writing.allow_limitations, pattern: "局限性|本设计的局限|存在的局限|存在的不足|不足之处|缺点在于|主要缺点|仍存在.{0,10}(不足|缺陷|局限|短板)", fix: 删除，除非作者在配置中开启 allow_limitations。}
+  - {id: PD-en-weakness, severity: major, skip_if_config: writing.allow_limitations, pattern: "\\blimitations? of (our|this|the proposed)\\b|\\bour (approach|method|system) (has|suffers from)\\b|\\bthreats to validity\\b", fix: Delete unless writing.allow_limitations is true.}

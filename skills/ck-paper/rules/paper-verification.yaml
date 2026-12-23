@@ -1,0 +1,203 @@
+id: paper-verification
+version: 1
+kind: checklist
+description: Draft verification checklist, extracted item by item from references/verification-checklist.md.
+source: references/verification-checklist.md
+consumers:
+- ck-paper
+rules:
+- id: PV01
+  section: 1 Literature
+  check: Every in-text citation mark traces to the user's materials or this
+  verify: inspection
+  severity: major
+- id: PV02
+  section: 1 Literature
+  check: No reference generated from model memory?
+  verify: inspection
+  severity: major
+- id: PV03
+  section: 1 Literature
+  check: No invented methodological descriptions of cited work (a review cited
+  verify: inspection
+  severity: major
+- id: PV04
+  section: 1 Literature
+  check: In-text marks present where sources are used (not a bare reference
+  verify: inspection
+  severity: major
+- id: PV05
+  section: 1 Literature
+  check: References section printed, numbered to match the text bidirectionally?
+  verify: inspection
+  severity: major
+- id: PV06
+  section: 1 Literature
+  check: Each entry carries author, title, venue, year (unconfirmable entries
+  verify: inspection
+  severity: major
+- id: PV07
+  section: 1 Literature
+  check: Citation format consistent (numeric citation-sequence by default, or
+  verify: inspection
+  severity: major
+- id: PV08
+  section: 2 Facts
+  check: Institutional details (policy rules, program mechanics) all from user
+  verify: inspection
+  severity: major
+- id: PV09
+  section: 2 Facts
+  check: Case citations and statute numbers only from user input, never from
+  verify: inspection
+  severity: major
+- id: PV10
+  section: 2 Facts
+  check: Scientific comparison values sourced?
+  verify: inspection
+  severity: major
+- id: PV11
+  section: 2 Facts
+  check: No invented statistics (covariate p-values, aggregation indices)?
+  verify: inspection
+  severity: major
+- id: PV12
+  section: 2 Facts
+  check: 'No invented procedural detail: scale item counts, anchors, consent'
+  verify: inspection
+  severity: major
+- id: PV13
+  section: 2 Facts
+  check: No application scenarios the user never mentioned?
+  verify: inspection
+  severity: major
+- id: PV14
+  section: 2 Facts
+  check: No mechanisms, physical principles, or causal explanations the user
+  verify: inspection
+  severity: major
+- id: PV15
+  section: 2 Facts
+  check: No magnitude or scale descriptions the user never gave (hundreds of,
+  verify: inspection
+  severity: major
+- id: PV16
+  section: 3 Evidence matching
+  check: Every strong judgment has evidence or an explicit boundary?
+  verify: inspection
+  severity: major
+- id: PV17
+  section: 3 Evidence matching
+  check: No metadata-level (L3) source written up as a full-text-level claim?
+  verify: inspection
+  severity: major
+- id: PV18
+  section: 3 Evidence matching
+  check: User data presented according to its nature (real results versus
+  verify: inspection
+  severity: major
+- id: PV19
+  section: 3 Evidence matching
+  check: Contribution claims traceable to an experiment or figure?
+  verify: inspection
+  severity: major
+- id: PV20
+  section: 3 Evidence matching
+  check: Draft-mode planning data confined to tables and marked as planning
+  verify: inspection
+  severity: major
+- id: PV21
+  section: 4 Cross-section
+  check: Discussion explains why, without re-narrating the Results' what?
+  verify: inspection
+  severity: major
+- id: PV22
+  section: 4 Cross-section
+  check: Conclusion answers the Introduction's question, without a
+  verify: inspection
+  severity: major
+- id: PV23
+  section: 4 Cross-section
+  check: Abstract and Conclusion are not word-swapped duplicates?
+  verify: inspection
+  severity: major
+- id: PV24
+  section: 4 Cross-section
+  check: No finding appears in more than three sections?
+  verify: inspection
+  severity: major
+- id: PV25
+  section: 5 AI-trace and cleanliness
+  check: Scanned against the AI-tone guardrails list?
+  verify: inspection
+  severity: major
+- id: PV26
+  section: 5 AI-trace and cleanliness
+  check: No inflation words (innovative, pioneering, groundbreaking) without
+  verify: inspection
+  severity: major
+- id: PV27
+  section: 5 AI-trace and cleanliness
+  check: Verb strength matches evidence strength?
+  verify: inspection
+  severity: major
+- id: PV28
+  section: 5 AI-trace and cleanliness
+  check: No internal scaffolding leaked into the prose?
+  verify: inspection
+  severity: major
+- id: PV29
+  section: 5 AI-trace and cleanliness
+  check: Zero bracketed placeholder tags of any kind, any variant?
+  verify: inspection
+  severity: major
+- id: PV30
+  section: 5 AI-trace and cleanliness
+  check: No process preambles ("Let me first analyze...", "Based on the
+  verify: inspection
+  severity: major
+- id: PV31
+  section: 6 Formulas and tables
+  check: Display math in `$$...$$`, inline in `$...$`, no bare subscripts or
+  verify: inspection
+  severity: major
+- id: PV32
+  section: 6 Formulas and tables
+  check: Symbol explanations match the equation's symbols exactly?
+  verify: inspection
+  severity: major
+- id: PV33
+  section: 6 Formulas and tables
+  check: Structured data in tables, not run-on prose?
+  verify: inspection
+  severity: major
+- id: PV34
+  section: 6 Formulas and tables
+  check: Tables have caption, headers, units; captions not fused into body
+  verify: inspection
+  severity: major
+- id: PV35
+  section: 6 Formulas and tables
+  check: Draft-mode placeholder tables structurally complete (headers and
+  verify: inspection
+  severity: major
+- id: PV36
+  section: 6 Formulas and tables
+  check: No markdown bold, italics, or emoji inside paper prose?
+  verify: inspection
+  severity: major
+- id: PV37
+  section: 7 Delivery format (full papers and multi-section drafts)
+  check: 'Does the product need file delivery? (single paragraph or section:'
+  verify: inspection
+  severity: major
+- id: PV38
+  section: 7 Delivery format (full papers and multi-section drafts)
+  check: 'If files: the draft written to the workspace as Markdown or LaTeX?'
+  verify: inspection
+  severity: major
+- id: PV39
+  section: 7 Delivery format (full papers and multi-section drafts)
+  check: 'If files: working ledgers (evidence map, tracing table) in separate'
+  verify: inspection
+  severity: major

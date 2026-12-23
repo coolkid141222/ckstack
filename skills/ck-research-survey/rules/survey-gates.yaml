@@ -1,0 +1,31 @@
+id: survey-gates
+version: 1
+kind: checklist
+description: Six quality gates for survey-grade research (adapted from deep-research).
+consumers:
+- ck-research-survey
+rules:
+- id: SG01
+  check: 'Angle: the report makes a judgment, not a listing.'
+  verify: inspection
+  severity: critical
+- id: SG02
+  check: 'Coverage: key works are all found.'
+  verify: inspection
+  severity: major
+- id: SG03
+  check: 'Citation: every reference is real and honestly quoted.'
+  verify: inspection
+  severity: critical
+- id: SG04
+  check: 'Taxonomy: organized by theme and MECE.'
+  verify: inspection
+  severity: major
+- id: SG05
+  check: 'Calibration: claim strength matches evidence.'
+  verify: inspection
+  severity: major
+- id: SG06
+  check: 'Weaving: in-sentence cross-comparison is present.'
+  verify: inspection
+  severity: major

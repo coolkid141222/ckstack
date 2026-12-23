@@ -1,0 +1,18 @@
+id: latex-forbidden
+version: 1
+kind: pattern
+description: LaTeX source rules. Adapted from Supervisor-Skills latex-rules L1-L13 (CC BY-NC-SA 4.0) plus booktabs/ctex conventions.
+consumers: [ck-latex, ck-presubmit]
+ignore_case: false
+rules:
+  - {id: LX-L1-cite-tilde, severity: minor, extensions: [.tex], pattern: "[A-Za-z0-9.,;:)\\]]\\\\cite[pt]?\\{|[A-Za-z0-9.,;:)]\\s+\\\\cite[pt]?\\{", fix: "Use Word~\\cite{key}."}
+  - {id: LX-L4-label-format, severity: major, extensions: [.tex], pattern: "\\\\label\\{(?![a-z]+:)[^}]*\\}|\\\\label\\{[^}]*[\\s-][^}]*\\}", fix: "Use prefix:snake_case, e.g. fig:system_overview."}
+  - {id: LX-L5-ref-tilde, severity: minor, extensions: [.tex], pattern: "[A-Za-z]\\s+\\\\(ref|eqref|autoref|cref)\\{", fix: "Use Figure~\\ref{...}."}
+  - {id: LX-L7-float-h, severity: minor, extensions: [.tex], pattern: "\\\\begin\\{(figure|table)\\*?\\}\\[h\\]", fix: "Use [t!] or [b!]."}
+  - {id: LX-L8-raster, severity: major, extensions: [.tex], pattern: "\\\\includegraphics(\\[[^\\]]*\\])?\\{[^}]*\\.(png|jpe?g)\\}", fix: Prefer vector PDF/SVG; keep raster only for photographs or screenshots.}
+  - {id: LX-L12-straight-quote, severity: minor, extensions: [.tex], pattern: "\\s\"[A-Za-z]", fix: "Use ``...'' quotes."}
+  - {id: LX-L13-em-dash, severity: major, extensions: [.tex], pattern: "(?<!-)---(?!-)|(?<!\u2014)\u2014(?!\u2014)", fix: "Use a comma, colon or period."}
+  - {id: LX-hline, severity: major, extensions: [.tex], pattern: "\\\\hline|\\\\cline", fix: "Use booktabs \\toprule / \\midrule / \\bottomrule."}
+  - {id: LX-vertical-rules, severity: major, extensions: [.tex], pattern: "\\\\begin\\{tabular\\*?\\}(\\{[^}]*\\})?\\{[^}]*\\|", fix: Remove vertical rules from the column spec.}
+  - {id: LX-display-dollars, severity: major, extensions: [.tex], pattern: "\\$\\$[^$]+\\$\\$|^\\s*\\$\\$\\s*$", fix: "Use \\[ ... \\] or equation."}
+  - {id: LX-manual-space, severity: minor, extensions: [.tex], pattern: "\\\\\\\\\\s*\\\\\\\\|\\\\vspace\\{-", fix: "Fix spacing in the class or float placement, not by hand."}
