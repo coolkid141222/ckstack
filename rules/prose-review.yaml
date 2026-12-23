@@ -8,7 +8,8 @@ description: >-
   must quote a location tag such as [P12], [T3R2C1] or file.tex:40.
   Adapted in part from Supervisor-Skills evidence-discipline, red flags and
   ai-tone guidance (CC BY-NC-SA 4.0).
-consumers: [ck-writing, ck-paper, ck-intro, ck-presubmit]
+consumers: [ck-writing, ck-paper, ck-intro, ck-presubmit, ck-create]
+require_reviewer: true
 evidence_pattern: "\\[(P|T)\\d+[^\\]]*\\]|[\\w./-]+\\.(tex|md|txt):\\d+"
 rules:
   - {id: PR01, severity: critical, verify: inspection, check: "Every factual claim traces to the author's materials, verified retrieval, or number-free common knowledge."}

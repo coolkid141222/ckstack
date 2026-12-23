@@ -3,7 +3,6 @@ version: 1
 kind: route
 description: Decide the writing pipeline from the assignment facts. First matching rule wins.
 consumers: [ck-create]
-pending_consumer: ck-create
 rules:
   - id: DR1-explicit-word
     when: {requirement.format: docx}

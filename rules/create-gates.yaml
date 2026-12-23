@@ -1,0 +1,28 @@
+id: create-gates
+version: 1
+kind: checklist
+description: Stage-gate evidence checklist enforced by ck-create across Gate 0 to Gate 4.
+consumers: [ck-create]
+evidence_pattern: "\\.(?:json|ya?ml|docx|pdf|tex|md|txt|png|jpg|jpeg|zip|log)\\b"
+rules:
+  - id: G0-config
+    severity: critical
+    check: Gate 0 — ck.config.json exists with runtime agents.available_models snapshot, figure.image_generator, delivery, and writing settings confirmed once.
+  - id: G0-routes
+    severity: critical
+    check: Gate 0 — workflow-route, figure-route, and delivery-route outputs are recorded from facts.json and host capability probes.
+  - id: G1-evidence
+    severity: critical
+    check: Gate 1 — Track skeleton/evidence gate passed (survey-gates + idea-gate for ideation; tech-gate/bench-gap for paper; data-table.json + template outline for report; na for polish/rebuttal).
+  - id: G2-content
+    severity: critical
+    check: Gate 2 — Content draft and figures (if enabled) exist; figures verified with clean_bg + ref_labeled file paths (never verbal browser confirmation) and layout_guard --strict or reconstruct-audit.
+  - id: G3-prose
+    severity: critical
+    check: Gate 3 — ck-writing Layer-1 pattern lint exited 0 and independent read-only Layer-2 prose_review.json passed with valid reviewer metadata (na for ideation).
+  - id: G3-presubmit
+    severity: major
+    check: Gate 3 (paper track) — Independent presubmit_review.json exited 0 (na for non-paper tracks).
+  - id: G4-delivery
+    severity: critical
+    check: Gate 4 — Delivery format lint (ck-docx lint_docx.py or ck-latex compile + lint_tex.py) exited 0 and independent visual_audit.json verified rendered pages and figures (na when no formatted document delivery is requested).

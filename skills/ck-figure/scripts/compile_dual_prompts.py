@@ -34,7 +34,12 @@ STYLE_DESCRIPTIONS = {
 
 
 def compile_prompts(plan: dict, cfg: dict | None, out_dir: str) -> None:
-    style_key = (cfg or {}).get("style_preset") or plan.get("style_preset") or "cvpr-morandi"
+    style_key = (
+        ((cfg or {}).get("figure") or {}).get("style_preset")
+        or (cfg or {}).get("style_preset")
+        or plan.get("style_preset")
+        or "cvpr-morandi"
+    )
     style_desc = STYLE_DESCRIPTIONS.get(style_key, style_key)
     figure_cn_font = ((cfg or {}).get("fonts") or {}).get("figure_cn", "Hiragino Sans GB")
 
@@ -170,7 +175,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Compile figure_plan.json into decoupled clean + labeled prompts.")
     ap.add_argument("plan_json", help="Input figure_plan.json")
     ap.add_argument("out_dir", help="Output directory")
-    ap.add_argument("--config", help="Optional ck_config.json path")
+    ap.add_argument("--config", help="Optional ck.config.json path")
     args = ap.parse_args()
 
     plan = json.load(open(args.plan_json, encoding="utf-8"))

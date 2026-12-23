@@ -32,9 +32,9 @@ def frontmatter(text: str) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
-def forced_tool_patterns() -> list[tuple[str, re.Pattern]]:
+def forced_tool_patterns() -> list[tuple[str, str, re.Pattern]]:
     data = yaml.safe_load((ROOT / "rules/no-forced-tools.yaml").read_text(encoding="utf-8"))
-    return [(r["id"], re.compile(r["pattern"], re.I)) for r in data["rules"]]
+    return [(r["id"], r.get("scope", "all"), re.compile(r["pattern"], re.I)) for r in data["rules"]]
 
 
 def lint_skill(skill: Path, cfg: dict, notice: str, upstream_license: str | None, tool_rx) -> list[tuple[str, str, str]]:
@@ -88,8 +88,11 @@ def lint_skill(skill: Path, cfg: dict, notice: str, upstream_license: str | None
 
     texts = [skill_md] + sorted((skill / "references").rglob("*.md")) if (skill / "references").is_dir() else [skill_md]
     for f in texts:
+        is_skill_md = f == skill_md
         body = f.read_text(encoding="utf-8")
-        for rid, rx in tool_rx:
+        for rid, scope, rx in tool_rx:
+            if scope == "skill_and_schema" and not is_skill_md:
+                continue
             for m in rx.finditer(body):
                 add("SS-no-forced-tools", "error", f"{name}: {f.relative_to(skill)} {rid}: '{m.group(0)}'")
 
@@ -134,6 +137,11 @@ def main() -> int:
     failing = 0
     skills = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
     findings = check_shared(cfg)
+    for schema_file in sorted((ROOT / "schema").glob("*.json")) if (ROOT / "schema").is_dir() else []:
+        body = schema_file.read_text(encoding="utf-8")
+        for rid, _scope, rx in tool_rx:
+            for m in rx.finditer(body):
+                findings.append(("SS-no-forced-tools", "error", f"schema/{schema_file.name}: {rid}: '{m.group(0)}'"))
     for skill in skills:
         findings += [(r, s, m) for r, s, m in lint_skill(skill, cfg, notice, upstream_license, tool_rx)]
     for rule, sev, msg in findings:

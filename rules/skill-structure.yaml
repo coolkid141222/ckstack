@@ -20,6 +20,11 @@ max_skill_lines: 80
 allowed_files: [SKILL.md, LICENSE, LICENSE-UPSTREAM.md, requirements.txt]
 allowed_dirs: [rules, scripts, references, assets, examples]
 strict_skills:
+  - ck-create
+  - ck-figure
+  - ck-writing
+  - ck-docx
+  - ck-report
   - ck-latex
   - ck-presubmit
   - ck-paper

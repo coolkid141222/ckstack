@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""OOXML format & Layer-1 anti-defensive prose linter for Chinese Word (.docx) reports.
+"""OOXML format linter and numbered text exporter for Chinese Word (.docx) reports.
 
 Focuses strictly on:
   - Format compliance (ZIP/XML, fonts, CJK/Latin run split, headers/footers,
     double-sided page numbers, monochrome three-line tables, figures, pagination,
     Markdown/bullet-dot leaks).
-  - Layer-1 defensive / scope-shrinking / unsolicited-weakness prose detection
-    (pair with --extract-text + an independent read-only subagent for Layer-2
-    semantic review).
+  - Numbered plain-text export (--extract-text) preserving [P#] and [T#R#C#]
+    location tags for ck-writing prose auditing.
 
 Exit codes:
   0  All checks passed
@@ -53,35 +52,6 @@ FORBIDDEN_COLOR_HEX = {
     "2F5496", "4472C4", "5B9BD5", "D9E1F2", "0070C0",
 }
 
-DEFENSIVE_PATTERNS: list[tuple[str, str]] = [
-    ("defensive_hedge", r"值得注意的是"),
-    ("defensive_hedge", r"需要指出的是"),
-    ("defensive_hedge", r"需要特别说明的是"),
-    ("defensive_hedge", r"不可否认的是"),
-    ("defensive_hedge", r"最大限度地避免"),
-    ("defensive_hedge", r"从工程实践的角度"),
-    ("defensive_hedge", r"在很大程度上"),
-    ("scope_shrink_disclaimer", r"不声称"),
-    ("scope_shrink_disclaimer", r"不包括|不涵盖|不覆盖"),
-    ("scope_shrink_disclaimer", r"不构成|不保证|不承诺|不承担"),
-    ("scope_shrink_disclaimer", r"仅作为.{0,8}(示例|演示|参考)|仅供参考|仅作演示"),
-    ("scope_shrink_disclaimer", r"无意.{0,6}(证明|声称|替代)"),
-    ("scope_shrink_disclaimer", r"尽管受限于|受限于.{0,12}(未|难以|无法)"),
-    ("ai_cliche", r"随着.{0,12}飞速发展"),
-    ("ai_cliche", r"智能化浪潮|数字化浪潮"),
-    ("ai_cliche", r"坚实基石|深度赋能|闭环支撑|全方位赋能"),
-    ("ai_cliche", r"综上所述|由此可见"),
-    ("hkust_inflated_cn", r"碾压|遥遥领先|颠覆性|前所未有"),
-    ("hkust_ai_tone_en", r"\b(delve|tapestry|testament|groundbreaking|unprecedented|pave the way for|at its essence|stands as a testament)\b"),
-    ("placeholder", r"附上代码|把[A-Z]\d+-[A-Z]\d+补上|XXXXXX|\bTODO\b|\bTBD\b|citation needed|to be verified|to be confirmed"),
-]
-
-LIMITATION_PATTERNS: list[tuple[str, str]] = [
-    ("unsolicited_weakness", r"局限性|本设计的局限|存在的局限"),
-    ("unsolicited_weakness", r"存在的不足|不足之处|缺点在于|主要缺点"),
-    ("unsolicited_weakness", r"仍存在.{0,10}(不足|缺陷|局限|短板)"),
-]
-
 
 @dataclass
 class CheckResult:
@@ -105,7 +75,6 @@ def lint_docx(
     allow_abstract: bool = False,
     allow_refs: bool = False,
     allow_chapter_summary: bool = False,
-    allow_limitations: bool = False,
     require_double_sided: bool = True,
     skip_cover_check: bool = False,
     extract_text_path: str | None = None,
@@ -416,40 +385,19 @@ def lint_docx(
                 extra_errs.append(f"{loc}: unexpected 本章小结")
     add("F11_EXTRA_SECTIONS", not extra_errs, "No unwanted thesis padding sections" if not extra_errs else "Unwanted sections/orphan citations found", extra_errs)
 
-    # C01: Layer-1 Defensive / Scope-Shrinking / Unsolicited-Weakness prose lint
-    active_patterns = list(DEFENSIVE_PATTERNS)
-    if not allow_limitations:
-        active_patterns.extend(LIMITATION_PATTERNS)
-
-    def_hits = []
-    for loc, txt in non_code_blocks:
-        for kind, pat in active_patterns:
-            m = re.search(pat, txt)
-            if m:
-                start = max(0, m.start() - 10)
-                end = min(len(txt), m.end() + 18)
-                def_hits.append(f"{loc} [{kind}] '...{txt[start:end]}...'")
-    add(
-        "C01_DEFENSIVE_PROSE",
-        not def_hits,
-        "Zero defensive hedging, scope-shrinking disclaimers, or unsolicited weaknesses" if not def_hits else f"Found {len(def_hits)} defensive/disclaimer/weakness phrases",
-        def_hits,
-    )
-
     return results
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Lint Chinese Word (.docx) report format and defensive prose.")
+    ap = argparse.ArgumentParser(description="Lint Chinese Word (.docx) OOXML report format and extract numbered text for ck-writing.")
     ap.add_argument("docx", help="Path to target .docx file")
     ap.add_argument("--json", action="store_true", help="Output JSON report")
-    ap.add_argument("--extract-text", metavar="OUT_TXT", help="Export numbered non-code text for Layer-2 independent subagent review")
+    ap.add_argument("--extract-text", metavar="OUT_TXT", help="Export numbered non-code text ([P#]/[T#R#C#]) for ck-writing")
     ap.add_argument("--fonts", help="Comma-separated allowed font whitelist")
     ap.add_argument("--allow-color", action="store_true", help="Skip monochrome color check")
     ap.add_argument("--allow-abstract", action="store_true", help="Allow 摘要 / Abstract headings")
     ap.add_argument("--allow-refs", action="store_true", help="Allow 参考文献 and [1]-[20] citations")
     ap.add_argument("--allow-chapter-summary", action="store_true", help="Allow 本章小结 subsections")
-    ap.add_argument("--allow-limitations", action="store_true", help="Allow limitations/weakness discussion when explicitly requested by the author")
     ap.add_argument("--single-sided", action="store_true", help="Do not require odd/even double-sided headers/footers")
     ap.add_argument("--skip-cover-check", action="store_true", help="Preserve an official template cover without enforcing Sec 0 cover rules")
     args = ap.parse_args()
@@ -462,7 +410,6 @@ def main() -> int:
         allow_abstract=args.allow_abstract,
         allow_refs=args.allow_refs,
         allow_chapter_summary=args.allow_chapter_summary,
-        allow_limitations=args.allow_limitations,
         require_double_sided=not args.single_sided,
         skip_cover_check=args.skip_cover_check,
         extract_text_path=args.extract_text,

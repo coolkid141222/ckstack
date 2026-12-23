@@ -4,10 +4,22 @@ ckstack contains original work and adapted third-party work. Licenses apply per 
 
 ## Original ckstack work
 
-`skills/ck-create`, `skills/ck-figure`, `skills/ck-writing`, `skills/ck-docx` (when present), `skills/ck-latex`,
-`rules/delivery-route.yaml`, `rules/prose-defensive.yaml`, `rules/no-forced-tools.yaml`,
-`rules/skill-structure.yaml`, `tools/ck_rules.py`, `tools/check_rules.py`.
+`skills/ck-create`, `skills/ck-figure`, `skills/ck-writing`, `skills/ck-docx`, `skills/ck-latex`,
+`rules/delivery-route.yaml`, `rules/workflow-route.yaml`, `rules/figure-route.yaml`,
+`rules/agent-dispatch.yaml`, `rules/create-gates.yaml`, `rules/prose-defensive.yaml`,
+`rules/no-forced-tools.yaml`, `rules/skill-structure.yaml`, `tools/ck_rules.py`, `tools/check_rules.py`.
 `skills/ck-figure` additionally carries its own upstream notice in `LICENSE-UPSTREAM.md`.
+
+## Adapted from alchaincyf/huashu-report
+
+- Source: https://github.com/alchaincyf/huashu-report
+- Copyright (c) 2026 alchaincyf
+- License: MIT License. Full text: `skills/ck-report/LICENSE-UPSTREAM.md`.
+- Adapted path: `skills/ck-report` (`references/report-depth.md`, `references/report-structure.md`,
+  `references/report-prose.md`, `references/chart-selection.md`, and `rules/report-gate.yaml`).
+- Changes made: stripped HTML/CSS/Playwright rendering pipeline, Python SVG chart library,
+  arXiv paper & popular-science modules, author promotion, and corpus JSON; aligned limitations
+  stance with `ck.config.json` (`writing.allow_limitations: false` by default).
 
 ## Adapted from HKUSTDial/Supervisor-Skills
 

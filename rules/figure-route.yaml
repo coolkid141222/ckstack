@@ -1,0 +1,37 @@
+id: figure-route
+version: 1
+kind: route
+description: Resolve the figures stage skill and image-generator execution mode from facts.json and Gate 0 capability probes. First matching rule wins.
+consumers: [ck-create, ck-figure]
+rules:
+  - id: FR-none
+    when: {figure.mode: none}
+    decision: {skill: none, generator_mode: none, gates: []}
+  - id: FR-reconstruct
+    when: {figure.mode: reconstruct, env.figure_renderer: true}
+    decision:
+      skill: ck-figure-reconstruct
+      generator_mode: none
+      gates: [skills/ck-figure-reconstruct/rules/reconstruct-audit.yaml]
+  - id: FR-reconstruct-unavailable
+    when: {figure.mode: reconstruct}
+    decision: {skill: ask, generator_mode: none, reason: "No local figure renderer detected at Gate 0.", gates: []}
+  - id: FR-advice
+    when: {figure.mode: advice}
+    decision:
+      skill: ck-figure-advice
+      generator_mode: none
+      gates: [skills/ck-figure-advice/rules/figure-gate.yaml]
+  - id: FR-generate-builtin
+    when: {figure.mode: generate, figure.image_generator.mode: builtin, env.has_builtin_image_gen: true}
+    decision: {skill: ck-figure, generator_mode: builtin, gates: []}
+  - id: FR-generate-browser
+    when: {figure.mode: generate, figure.image_generator.mode: browser, env.has_browser_agent: true}
+    decision: {skill: ck-figure, generator_mode: browser, gates: []}
+  - id: FR-generate-api
+    when: {figure.mode: generate, figure.image_generator.mode: api, env.has_image_api: true}
+    decision: {skill: ck-figure, generator_mode: api, gates: []}
+  - id: FR-generate-manual
+    when: {figure.mode: generate}
+    decision: {skill: ck-figure, generator_mode: manual, gates: []}
+fallback: {skill: none, generator_mode: none, gates: []}

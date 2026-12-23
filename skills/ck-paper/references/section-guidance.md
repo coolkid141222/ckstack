@@ -87,10 +87,12 @@ The Discussion is where the paper earns its venue tier. Three layers:
    otherwise search with the session's literature capability, and if nothing
    suitable is found, keep the connection at citation level or drop it. Never
    patch the gap with a placeholder.
-3. **Limits and future work**: name two or three specific things this paper
-   does not establish. Not a generic limitations paragraph: "we have not
-   validated X under condition Y" or "the proposed mechanism for Z needs
-   experiment W".
+3. **Limits and future work (only when `ck.config.json` sets `writing.allow_limitations: true`)**:
+   when explicitly enabled by the author, name two or three specific things this
+   paper does not establish ("we have not validated X under condition Y" or
+   "the proposed mechanism for Z needs experiment W"). When
+   `writing.allow_limitations` is `false` (default), omit self-deprecation and
+   unsolicited limitations and focus on mechanism and prior-work connection.
 
 Voice discipline is critical here: "is consistent with" for agreement with
 prior reports; "suggests that" for supported hypotheses; "we hypothesise

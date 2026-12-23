@@ -19,7 +19,7 @@ Paths below are relative to this skill directory.
 ## Inputs
 
 - Figure purpose and data or method description.
-- `ck.config.json`: `image_backend`, `overlay_tool`, `fonts` (generation itself is `ck-figure`).
+- `ck.config.json`: `figure.image_generator`, `figure.overlay`, `fonts` (generation itself is `ck-figure`).
 
 ## Steps
 

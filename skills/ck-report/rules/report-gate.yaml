@@ -1,0 +1,44 @@
+id: report-gate
+version: 1
+kind: checklist
+description: Completion gate for ck-report before handing off to ck-writing and ck-docx/ck-latex.
+consumers: [ck-report, ck-create]
+evidence_pattern: "(?:\\.(?:json|ya?ml|docx|pdf|tex|md|txt|png|log)\\b|\\[P\\d+\\]|\\[T\\d+R\\d+C\\d+\\]|§\\d+|第[一二三四五六七八九十0-9]+章)"
+rules:
+  - id: RG01
+    severity: critical
+    check: Target reader, report prototype (or course/school template), and one-sentence thesis are locked before drafting.
+  - id: RG02
+    severity: critical
+    check: Structured data-table.json exists before drafting with value, basis, n, src, and explicit verified ownership for key metrics.
+  - id: RG03
+    severity: major
+    check: Every percentage or quantitative claim carries a denominator N or page/table-level basis definition.
+  - id: RG04
+    severity: major
+    check: Report includes mechanism analysis explaining why key results occur, not merely data compilation.
+  - id: RG05
+    severity: major
+    check: Findings are positioned against an external benchmark, baseline, or prior approach (confirm, improve, or new dimension).
+  - id: RG06
+    severity: major
+    check: Cross-source or cross-section comparisons align on the same analysis level (module/subsystem/system/macro) or explicitly reconcile differences.
+  - id: RG07
+    severity: major
+    check: Body contains zero work logs/debugging diaries, zero how-to-read instructions, and zero defensive disclaimer lists.
+  - id: RG08
+    severity: major
+    check: Conclusion synthesizes overall meaning and engineering/research value beyond restating the summary.
+  - id: RG09
+    severity: major
+    check: Appendix contains references or concise supplements only (never raw data-table dumps) and stays within 10% of main body length.
+  - id: RG10
+    severity: minor
+    check: Multi-chapter or parallel-drafted reports were checked for chapter length balance and consistent bold-emphasis density.
+  - id: RG11
+    severity: major
+    check: Planned figures follow chart-selection.md (zero-baseline Y-axis, negative values below zero, appropriate chart type, source/N line).
+  - id: RG12
+    severity: major
+    only_if_config: writing.allow_limitations
+    check: Limitations or alternative explanations discuss evidence validity only, never tool or script failures.

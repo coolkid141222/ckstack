@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ckstack Shared Run Configuration (ck.config.json)",
+  "type": "object",
+  "required": [
+    "task",
+    "delivery",
+    "agents",
+    "figure",
+    "fonts",
+    "writing"
+  ],
+  "properties": {
+    "task": {
+      "type": "object",
+      "required": ["intent", "track"],
+      "properties": {
+        "intent": {
+          "type": "string",
+          "enum": ["rebuttal", "polish", "course-report", "lab-report", "tech-report", "research-report", "paper", "prototype", "topic-selection"]
+        },
+        "track": {
+          "type": "string",
+          "enum": ["rebuttal", "polish", "report", "bench-paper", "tech-paper", "prototype", "ideation", "ask"]
+        },
+        "paper_kind": {
+          "type": ["string", "null"],
+          "enum": ["technical", "benchmark", null],
+          "default": null
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "required": ["format", "pipeline"],
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": ["docx", "pdf", "md", "ask"]
+        },
+        "pipeline": {
+          "type": "string",
+          "enum": ["ck-docx", "ck-latex", "none", "ask"]
+        },
+        "export": {
+          "type": ["string", "null"],
+          "default": null
+        }
+      }
+    },
+    "latex": {
+      "type": "object",
+      "properties": {
+        "engine": {
+          "type": ["string", "null"],
+          "default": null,
+          "description": "Detected at runtime when delivery.pipeline is ck-latex; never hardcoded in skills."
+        }
+      }
+    },
+    "agents": {
+      "type": "object",
+      "required": ["available_models", "primary_model", "subagents", "parallel_workers"],
+      "properties": {
+        "available_models": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Snapshot of models exposed by the active host runtime at Gate 0."
+        },
+        "primary_model": {
+          "type": "string",
+          "default": "inherit"
+        },
+        "subagents": {
+          "type": "object",
+          "required": ["prose_auditor", "visual_auditor", "presubmit_reviewer", "worker"],
+          "properties": {
+            "prose_auditor": { "type": "string", "default": "inherit" },
+            "visual_auditor": { "type": "string", "default": "inherit" },
+            "presubmit_reviewer": { "type": "string", "default": "inherit" },
+            "worker": { "type": "string", "default": "inherit" }
+          }
+        },
+        "parallel_workers": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "figure": {
+      "type": "object",
+      "required": ["mode", "image_generator", "overlay", "style_preset"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["generate", "reconstruct", "advice", "none"],
+          "default": "generate"
+        },
+        "image_generator": {
+          "type": "object",
+          "required": ["mode", "target", "model"],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": ["builtin", "browser", "api", "manual"],
+              "default": "manual"
+            },
+            "target": {
+              "type": "string",
+              "default": "",
+              "description": "Host built-in generator capability, web service URL/name, or CLI/API endpoint chosen by the user."
+            },
+            "model": {
+              "type": "string",
+              "default": "default"
+            },
+            "credential_env": {
+              "type": ["string", "null"],
+              "default": null,
+              "description": "Environment variable name for api mode credentials; never store raw secrets."
+            }
+          }
+        },
+        "overlay": {
+          "type": "object",
+          "required": ["mode", "target"],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": ["vector-editor", "slides", "svg"],
+              "default": "vector-editor"
+            },
+            "target": {
+              "type": "string",
+              "default": "",
+              "description": "User-selected professional vector or presentation software for CJK text and math overlay."
+            }
+          }
+        },
+        "style_preset": {
+          "type": "string",
+          "default": "cvpr-morandi"
+        },
+        "reference_image": {
+          "type": ["string", "null"],
+          "default": null
+        }
+      }
+    },
+    "fonts": {
+      "type": "object",
+      "required": ["body_cn", "heading_cn", "latin", "code", "figure_cn"],
+      "properties": {
+        "body_cn": { "type": "string", "default": "Songti SC" },
+        "heading_cn": { "type": "string", "default": "Heiti SC" },
+        "latin": { "type": "string", "default": "Times New Roman" },
+        "code": { "type": "string", "default": "Menlo" },
+        "figure_cn": { "type": "string", "default": "Hiragino Sans GB" }
+      }
+    },
+    "writing": {
+      "type": "object",
+      "required": ["template_cover", "allow_limitations", "allow_abstract", "allow_refs", "allow_color", "math_density"],
+      "properties": {
+        "template_cover": { "type": ["string", "null"], "default": null },
+        "allow_limitations": { "type": "boolean", "default": false },
+        "allow_abstract": { "type": "boolean", "default": false },
+        "allow_refs": { "type": "boolean", "default": false },
+        "allow_color": { "type": "boolean", "default": false },
+        "math_density": {
+          "type": "string",
+          "enum": ["minimal", "standard", "formal"],
+          "default": "standard"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+id: workflow-route
+version: 1
+kind: route
+description: Decide the task workflow track, stage sequence, and stage gates from facts.json. First matching rule wins.
+consumers: [ck-create]
+rules:
+  - id: WR-rebuttal
+    when: {task.intent: rebuttal}
+    decision:
+      task.track: rebuttal
+      stages: [ck-rebuttal, ck-writing:rebuttal]
+      gates:
+        - skills/ck-rebuttal/rules/rebuttal-gate.yaml
+        - skills/ck-rebuttal/rules/rebuttal-tone.yaml
+        - rules/prose-ai-tone.yaml
+        - rules/prose-review.yaml
+  - id: WR-polish
+    when: {task.intent: polish, draft.exists: true}
+    decision:
+      task.track: polish
+      stages: [ck-paper:polish, ck-writing]
+      gates:
+        - skills/ck-paper/rules/paper-hard-rules.yaml
+        - rules/prose-defensive.yaml
+        - rules/prose-ai-tone.yaml
+        - rules/prose-review.yaml
+  - id: WR-report
+    when: {task.intent: [course-report, lab-report, tech-report, research-report]}
+    decision:
+      task.track: report
+      stages: [ck-report, figures, ck-writing, delivery]
+      gates:
+        - skills/ck-report/rules/report-gate.yaml
+        - rules/prose-defensive.yaml
+        - rules/prose-ai-tone.yaml
+        - rules/prose-review.yaml
+  - id: WR-bench-paper
+    when: {task.intent: paper, results.exist: true, paper.kind: benchmark}
+    decision:
+      task.track: bench-paper
+      stages: [ck-bench-paper, ck-intro, ck-paper:draft, figures, ck-writing, ck-presubmit, delivery]
+      gates:
+        - skills/ck-bench-paper/rules/bench-gap.yaml
+        - skills/ck-intro/rules/intro-alignment.yaml
+        - skills/ck-paper/rules/paper-hard-rules.yaml
+        - skills/ck-paper/rules/paper-verification.yaml
+        - rules/prose-defensive.yaml
+        - rules/prose-ai-tone.yaml
+        - rules/prose-review.yaml
+        - skills/ck-bench-paper/rules/bench-presubmit.yaml
+        - skills/ck-presubmit/rules/presubmit-gate.yaml
+  - id: WR-tech-paper
+    when: {task.intent: paper, results.exist: true}
+    decision:
+      task.track: tech-paper
+      stages: [ck-tech-paper, ck-intro, ck-paper:draft, figures, ck-writing, ck-presubmit, delivery]
+      gates:
+        - skills/ck-tech-paper/rules/tech-gate.yaml
+        - skills/ck-intro/rules/intro-alignment.yaml
+        - skills/ck-paper/rules/paper-hard-rules.yaml
+        - skills/ck-paper/rules/paper-verification.yaml
+        - rules/prose-defensive.yaml
+        - rules/prose-ai-tone.yaml
+        - rules/prose-review.yaml
+        - skills/ck-presubmit/rules/presubmit-gate.yaml
+  - id: WR-prototype
+    when: {task.intent: prototype}
+    decision:
+      task.track: prototype
+      stages: [ck-vibe]
+      gates:
+        - skills/ck-vibe/rules/vibe-integrity.yaml
+  - id: WR-ideation
+    when: {task.intent: [paper, topic-selection]}
+    decision:
+      task.track: ideation
+      stages: [ck-research-survey, ck-idea]
+      gates:
+        - skills/ck-research-survey/rules/survey-gates.yaml
+        - skills/ck-idea/rules/idea-gate.yaml
+fallback:
+  task.track: ask
+  stages: []
+  gates: []

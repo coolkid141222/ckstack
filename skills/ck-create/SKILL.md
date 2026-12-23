@@ -2,43 +2,71 @@
 name: ck-create
 description: >-
   Top-level orchestrator for ckstack. Collects creator preferences once into
-  ck_config.json (image model backend, professional overlay tool, fonts,
-  template cover, limitations policy), then dispatches child skills ck-figure
-  and ck-writing without repeating configuration questions.
+  ck.config.json (task track, delivery format, host-discovered agent models,
+  pluggable image-generation and overlay tools, fonts, template cover, and
+  limitations policy), routes via four orthogonal rule tables, and enforces
+  five stage gates across Level-2 skills. Use when starting any report, paper,
+  figure, polish, rebuttal, or research workflow in ckstack.
 ---
 
 # ck-create
 
-Top-level entry point for `ckstack` report and figure creation.
+Level-1 orchestrator for `ckstack`. Collect preferences once, route via
+`../../tools/ck_rules.py`, and enforce Gate 0–4 via `../../rules/create-gates.yaml`.
 
-## Two-Level Architecture
+## Gate 0: Probe Host, Configure Once, Run Four Routes
 
-```text
-ck-create (Level 1: Entry & Shared Config -> ck_config.json)
-├── ck-figure  (Level 2: Dual-prompt clean-bg + labeled-ref -> draw.io/PPTX CJK & math overlay)
-└── ck-writing (Level 2: OOXML format lint + Layer-2 independent anti-defensive review + UTF-8 zip)
-```
+1. **Probe host runtime**: detect available model IDs, built-in image
+   generation (`env.has_builtin_image_gen`), browser/computer-use capability
+   (`env.has_browser_agent`), image API availability (`env.has_image_api`),
+   local vector renderer (`env.figure_renderer`), and LaTeX compiler (if needed).
+2. **Collect preferences once** (never repeat in child skills; never hardcode
+   tools or model IDs per `../../rules/no-forced-tools.yaml`):
+   - Task intent (`course-report`/`lab-report`/`tech-report`/`research-report`/
+     `paper`/`polish`/`rebuttal`/`prototype`/`topic-selection`), template path,
+     and desired delivery format.
+   - **Models**: show the host's current `agents.available_models` list and let
+     the user choose `primary_model` and `subagents.{prose_auditor,
+     visual_auditor, presubmit_reviewer, worker}` (default `inherit`) plus
+     `parallel_workers`.
+   - **Figures**: `figure.mode` (`generate`/`reconstruct`/`advice`/`none`),
+     `figure.image_generator.{mode, target, model, credential_env}`
+     (`builtin`/`browser`/`api`/`manual`), and `figure.overlay.{mode, target}`.
+   - **Writing stance**: `writing.template_cover`, `writing.allow_limitations`
+     (default `false`), `writing.allow_abstract`, `writing.allow_refs`,
+     `writing.math_density` (`minimal`/`standard`/`formal`), and `fonts`.
+3. **Persist `<workspace>/ck.config.json`**:
+   ```bash
+   python3 scripts/init_config.py <workspace>/ck.config.json --available-models "<m1,m2>" ...
+   ```
+4. **Execute orthogonal routes** (`../../rules/workflow-route.yaml`,
+   `../../rules/figure-route.yaml`, `../../rules/delivery-route.yaml`):
+   ```bash
+   python3 ../../tools/ck_rules.py route --rules ../../rules/workflow-route.yaml --facts facts.json
+   python3 ../../tools/ck_rules.py route --rules ../../rules/figure-route.yaml --facts facts.json
+   python3 ../../tools/ck_rules.py route --rules ../../rules/delivery-route.yaml --facts facts.json
+   ```
+   Replace `"figures"` and `"delivery"` placeholders in `workflow-route` stages
+   with the resolved skills.
 
-## Step 1: Collect Configuration Once (Mandatory First Step)
+## Gate 1–4 Execution & Subagent Dispatch
 
-Before invoking any child skill, confirm these 5 settings with the creator (skip any already specified in the prompt):
-
-1. **生图模型 (`image_backend`)**: `native-image-gen` / `nano-banana` / `arkcli-seedream` / `drawio-pure-vector`
-2. **中文字体与公式排版软件 (`overlay_tool`)**: `drawio`（默认，Visio 级可编辑 + LaTeX 数学渲染）/ `pptx` / `svg`
-3. **视觉风格 (`style_preset`)**: `cvpr-morandi`（默认）/ `pastel-airy-ui` / `classic-technical` / 提供参考图路径
-4. **模板封面 (`template_cover`)**: 是否基于官方/参考模板封面（有则沿用，自动开启 `--skip-cover-check`）
-5. **写作边界 (`allow_limitations` / `allow_abstract` / `allow_refs`)**: 默认全部 `false`（只写做了什么与优势，不写劣势、摘要、参考文献）
-
-Persist the confirmed choices into `<workspace>/ck_config.json`:
-
-```bash
-python3 scripts/init_config.py <workspace>/ck_config.json \
-  --image-backend <backend> \
-  --overlay-tool drawio \
-  --style-preset cvpr-morandi
-```
-
-## Step 2: Dispatch Level-2 Child Skills
-
-- **Need diagrams/figures**: Pass `<workspace>/ck_config.json` to `../ck-figure/SKILL.md`. Do NOT let `ck-figure` ask for models or re-pick styles.
-- **Need Word (`.docx`) report / lint / packaging**: Pass `<workspace>/ck_config.json` to `../ck-writing/SKILL.md`. Run `lint_docx.py --extract-text`, spawn the independent read-only anti-defensive reviewer subagent, run `render_pages.py` visual QA, and package with `pack_utf8_zip.py --verify`.
+- **Gate 1 (Skeleton & Evidence)**: run the track's entry skill (`ck-report`
+  `data-table.json` + template outline; `ck-tech-paper`/`ck-bench-paper`; or
+  `ck-research-survey` -> `ck-idea`, stopping before `ck-writing`).
+- **Gate 2 (Content & Figures)**: run content skill (`ck-report`, `ck-intro` +
+  `ck-paper:draft`, `ck-paper:polish`, or `ck-rebuttal`) and resolved figure
+  skill (`ck-figure`, `ck-figure-reconstruct`, or `ck-figure-advice`). Parallel
+  workers use `../../rules/agent-dispatch.yaml` (`parallel-worker`) with disjoint file
+  ownership; only the main orchestrator merges and declares pass.
+- **Gate 3 (Prose & Pre-Submit)**: run `ck-writing` Layer-1 lint and independent
+  read-only Layer-2 `prose_auditor` (`../../rules/agent-dispatch.yaml`,
+  `../../rules/prose-review.yaml` with `require_reviewer: true`). On `paper` tracks,
+  add independent `ck-presubmit`.
+- **Gate 4 (Delivery & Visual Audit)**: run `ck-docx` or `ck-latex`, plus
+  independent read-only `visual_auditor` (`../../rules/agent-dispatch.yaml`) on
+  rendered pages and final figures.
+- **Final Sign-Off** (exit `0` required, `../../rules/create-gates.yaml`):
+  ```bash
+  python3 ../../tools/ck_rules.py checklist --rules ../../rules/create-gates.yaml --config ck.config.json --answers create_gates.json
+  ```

@@ -30,7 +30,7 @@ except ModuleNotFoundError:  # pragma: no cover
     sys.exit("PyYAML is required: python3 -m pip install pyyaml")
 
 SEVERITY_ORDER = {"minor": 1, "major": 2, "critical": 3}
-CONFIG_NAMES = ("ck.config.json", "ck_config.json")
+CONFIG_NAMES = ("ck.config.json",)
 
 
 def load_rules(path: str) -> dict:
@@ -146,17 +146,37 @@ def cmd_checklist(args) -> int:
     if rf["kind"] != "checklist":
         print(f"{args.rules}: kind must be 'checklist'", file=sys.stderr)
         return 2
-    items = active_items(rf, load_config(args.config))
+    cfg = load_config(args.config)
+    items = active_items(rf, cfg)
     if args.emit:
-        template = {"rule_file": args.rules, "answers": [
+        template: dict = {"rule_file": args.rules}
+        if rf.get("require_reviewer"):
+            template["reviewer"] = {"isolation": "independent_readonly", "model": "", "context": "fresh"}
+        template["answers"] = [
             {"id": r["id"], "check": r["check"], "verify": r.get("verify", "inspection"),
-             "status": "", "evidence": ""} for r in items]}
+             "status": "", "evidence": ""} for r in items]
         print(json.dumps(template, ensure_ascii=False, indent=2))
         return 0
     answers = json.loads(Path(args.answers).read_text(encoding="utf-8"))
     by_id = {a["id"]: a for a in answers.get("answers", [])}
     evidence_rx = re.compile(rf["evidence_pattern"]) if rf.get("evidence_pattern") else None
     problems = []
+    if rf.get("require_reviewer"):
+        rev = answers.get("reviewer")
+        if not isinstance(rev, dict):
+            problems.append("reviewer: top-level reviewer metadata {isolation, model, context} is required")
+        else:
+            if rev.get("isolation") != "independent_readonly":
+                problems.append("reviewer.isolation: must be 'independent_readonly'")
+            if rev.get("context") != "fresh":
+                problems.append("reviewer.context: must be 'fresh'")
+            model = str(rev.get("model", "")).strip()
+            if not model:
+                problems.append("reviewer.model: non-empty model identifier or 'inherit' is required")
+            else:
+                avail = config_value(cfg, "agents.available_models")
+                if isinstance(avail, list) and avail and model != "inherit" and model not in avail:
+                    problems.append(f"reviewer.model: '{model}' not in ck.config.json agents.available_models")
     for r in items:
         a = by_id.get(r["id"])
         if a is None:

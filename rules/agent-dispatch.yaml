@@ -1,0 +1,60 @@
+id: agent-dispatch
+version: 1
+kind: route
+description: Subagent isolation policy, model config key, and strict input allowlist/denylist per verification or parallel work check.
+consumers: [ck-create, ck-writing, ck-docx, ck-figure]
+rules:
+  - id: AD-prose-review
+    when: {check: prose-review}
+    decision:
+      isolation: independent_readonly
+      model_key: agents.subagents.prose_auditor
+      inputs: [extracted_text, rules/prose-review.yaml, ck.config.json]
+      forbidden_inputs: [authoring_history, draft_notes]
+      output: prose_review.json
+  - id: AD-presubmit
+    when: {check: presubmit}
+    decision:
+      isolation: independent_readonly
+      model_key: agents.subagents.presubmit_reviewer
+      inputs: [manuscript_files, skills/ck-presubmit/rules/presubmit-gate.yaml, ck.config.json]
+      forbidden_inputs: [authoring_history, draft_notes]
+      output: presubmit_review.json
+  - id: AD-visual-audit
+    when: {check: visual-audit}
+    decision:
+      isolation: independent_readonly
+      model_key: agents.subagents.visual_auditor
+      inputs: [rendered_page_pngs, final_figure_pngs, reference_figures, ck.config.json]
+      forbidden_inputs: [authoring_history, draft_notes]
+      output: visual_audit.json
+  - id: AD-idea-skeptic
+    when: {check: idea-skeptic}
+    decision:
+      isolation: independent_readonly
+      model_key: agents.subagents.presubmit_reviewer
+      inputs: [proposal_or_outline, evidence_manifest, ck.config.json]
+      forbidden_inputs: [authoring_history, brainstorming_chat]
+      output: skeptic_review.json
+  - id: AD-citation-audit
+    when: {check: citation-audit}
+    decision:
+      isolation: independent_readonly
+      model_key: agents.subagents.presubmit_reviewer
+      inputs: [manuscript_files, bibliography_files, skills/ck-research-survey/rules/survey-gates.yaml]
+      forbidden_inputs: [authoring_history]
+      output: citation_audit.json
+  - id: AD-parallel-worker
+    when: {check: parallel-worker}
+    decision:
+      isolation: parallel_worker
+      model_key: agents.subagents.worker
+      inputs: [assigned_section_or_page_slice, ck.config.json]
+      forbidden_inputs: [other_workers_writable_files]
+      output: worker_artifact
+fallback:
+  isolation: main
+  model_key: agents.primary_model
+  inputs: [ck.config.json]
+  forbidden_inputs: []
+  output: null

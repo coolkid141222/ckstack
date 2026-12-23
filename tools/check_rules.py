@@ -75,6 +75,20 @@ def main() -> int:
                     errors.append(f"{rel}: {rid} bad regex: {exc}")
             if kind == "checklist" and rule.get("verify", "inspection") not in ("inspection", "user"):
                 errors.append(f"{rel}: {rid} verify must be inspection or user")
+            if kind == "route":
+                dec = rule.get("decision")
+                if isinstance(dec, dict):
+                    stack = list(dec.values())
+                    while stack:
+                        val = stack.pop()
+                        if isinstance(val, str) and val.endswith(".yaml") and not (ROOT / val).is_file():
+                            errors.append(f"{rel}: {rid} references missing yaml path '{val}'")
+                        elif isinstance(val, list):
+                            stack.extend(val)
+                        elif isinstance(val, dict):
+                            stack.extend(val.values())
+        if "require_reviewer" in data and not isinstance(data["require_reviewer"], bool):
+            errors.append(f"{rel}: require_reviewer must be a boolean")
         if data.get("evidence_pattern"):
             try:
                 re.compile(data["evidence_pattern"])
