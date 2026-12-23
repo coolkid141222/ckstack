@@ -54,33 +54,44 @@ def compile_prompts(plan: dict, cfg: dict | None, out_dir: str) -> None:
         for e in edges
     )
 
+    formula_clean_desc = (
+        f" Reserve clean open white space for {len(formulas)} formula slot(s): "
+        + "; ".join(f"{f_item.get('id', f'F{i}')} ({f_item.get('placement', 'below target zone')})" for i, f_item in enumerate(formulas, 1))
+        + "."
+    ) if formulas else ""
+
     # Sub-Prompt A: Strictly ZERO text, ZERO Chinese characters, ZERO numbers, ZERO formulas
     prompt_clean = (
         f"Create a publication-grade {direction} scientific schematic in {style_desc}. "
         f"Layout zones: {zone_desc}. "
         f"Visual modules: {node_clean_desc}. "
-        f"Connections: {edge_desc}. "
+        f"Connections: {edge_desc}.{formula_clean_desc} "
         f"CRITICAL STRICT REQUIREMENT: Render ZERO text, ZERO letters, ZERO Chinese characters, "
         f"ZERO numbers, ZERO math symbols, and ZERO titles or captions anywhere on the canvas. "
         f"Leave clean, uniform, empty interior space inside every card, container header, and arrow midpoint "
         f"so native vector Chinese typography and LaTeX formulas can be overlaid afterwards in professional software."
     )
 
-    # Sub-Prompt B: Identical visual structure with short ASCII slot markers (S1, S2, F1...) for downstream placement
+    # Sub-Prompt B: Identical visual structure with short ASCII slot markers (Z1, N1, F1...) for downstream placement
+    ref_w = int(plan.get("ref_width", 1344))
+    ref_h = int(plan.get("ref_height", 756))
     slot_lines = []
     layout_texts = []
+
+    def _bbox(x: float, y: float, w: float, h: float) -> list[int]:
+        return [round(x * ref_w), round(y * ref_h), round(w * ref_w), round(h * ref_h)]
+
     for idx, z in enumerate(zones, 1):
         slot = f"Z{idx}"
+        zx, zy, zw, zh = float(z.get("x", 0.05)), float(z.get("y", 0.04)), float(z.get("w", 0.25)), float(z.get("h", 0.05))
         slot_lines.append(f"{slot} at top header of zone {z['id']}")
         layout_texts.append({
             "slot": slot,
             "target_id": z["id"],
             "text": z.get("label_cn", z["id"]),
             "math": False,
-            "x": z.get("x", 0.05),
-            "y": z.get("y", 0.04),
-            "w": z.get("w", 0.25),
-            "h": z.get("h", 0.05),
+            "x": zx, "y": zy, "w": zw, "h": zh,
+            "source_bbox": _bbox(zx, zy, zw, zh),
             "size_px": 15,
             "bold": True,
             "color": "#334155",
@@ -91,18 +102,17 @@ def compile_prompts(plan: dict, cfg: dict | None, out_dir: str) -> None:
 
     for idx, n in enumerate(nodes, 1):
         slot = f"N{idx}"
+        nx, ny, nw, nh = float(n.get("x", 0.1)), float(n.get("y", 0.2)), float(n.get("w", 0.18)), float(n.get("h", 0.12))
         slot_lines.append(f"{slot} centered inside box {n['id']}")
         layout_texts.append({
             "slot": slot,
             "target_id": n["id"],
             "text": n.get("label_cn", n["id"]),
             "math": False,
-            "x": n.get("x", 0.1),
-            "y": n.get("y", 0.2),
-            "w": n.get("w", 0.18),
-            "h": n.get("h", 0.12),
+            "x": nx, "y": ny, "w": nw, "h": nh,
+            "source_bbox": _bbox(nx, ny, nw, nh),
             "size_px": 14,
-            "bold": True,
+            "bold": False,
             "color": "#1E293B",
             "align": "center",
             "valign": "middle",
@@ -111,16 +121,16 @@ def compile_prompts(plan: dict, cfg: dict | None, out_dir: str) -> None:
 
     for idx, f_item in enumerate(formulas, 1):
         slot = f"F{idx}"
-        slot_lines.append(f"{slot} placed at {f_item.get('placement', 'below target node')}")
+        fx, fy, fw, fh = float(f_item.get("x", 0.35)), float(f_item.get("y", 0.78)), float(f_item.get("w", 0.30)), float(f_item.get("h", 0.08))
+        placement = f_item.get("placement", "below target node").strip()
+        slot_lines.append(f"{slot} ({placement})")
         layout_texts.append({
             "slot": slot,
             "target_id": f_item.get("id", slot),
             "text": f_item["latex"],
             "math": True,
-            "x": f_item.get("x", 0.35),
-            "y": f_item.get("y", 0.78),
-            "w": f_item.get("w", 0.30),
-            "h": f_item.get("h", 0.08),
+            "x": fx, "y": fy, "w": fw, "h": fh,
+            "source_bbox": _bbox(fx, fy, fw, fh),
             "size_px": 14,
             "bold": False,
             "color": "#1E293B",
@@ -138,8 +148,8 @@ def compile_prompts(plan: dict, cfg: dict | None, out_dir: str) -> None:
 
     layout_skeleton = {
         "units": "fraction",
-        "ref_width": plan.get("ref_width", 1400),
-        "ref_height": plan.get("ref_height", 720),
+        "ref_width": ref_w,
+        "ref_height": ref_h,
         "background": "clean_bg.png",
         "reference_labeled": "ref_labeled.png",
         "texts": layout_texts,

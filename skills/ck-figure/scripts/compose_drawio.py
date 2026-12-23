@@ -29,12 +29,11 @@ def build_drawio_xml(layout: dict, layout_dir: str) -> str:
     bg_rel = layout.get("background", "clean_bg.png")
     bg_path = bg_rel if os.path.isabs(bg_rel) else os.path.join(layout_dir, bg_rel)
 
-    ref_w = int(layout.get("ref_width") or 0)
-    ref_h = int(layout.get("ref_height") or 0)
-    if os.path.isfile(bg_path) and (not ref_w or not ref_h):
+    if os.path.isfile(bg_path):
         ref_w, ref_h = _detect_png_size(bg_path)
-    if not ref_w or not ref_h:
-        ref_w, ref_h = 1400, 720
+    else:
+        ref_w = int(layout.get("ref_width") or 1344)
+        ref_h = int(layout.get("ref_height") or 756)
 
     has_math = any(bool(t.get("math")) for t in layout.get("texts", []))
     math_flag = "1" if has_math else "0"
