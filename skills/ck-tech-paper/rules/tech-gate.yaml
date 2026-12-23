@@ -1,0 +1,35 @@
+id: tech-gate
+version: 1
+kind: checklist
+description: Thinking-template integrity gate (adapted from tech-paper-template).
+consumers:
+- ck-tech-paper
+rules:
+- id: TG01
+  check: Paper-type positioning matches the actual contribution.
+  verify: inspection
+  severity: major
+- id: TG02
+  check: Existing-work limitations are specific and citable.
+  verify: inspection
+  severity: major
+- id: TG03
+  check: Key Idea or Goal is one quotable sentence.
+  verify: inspection
+  severity: major
+- id: TG04
+  check: Challenges derive from implementing the Key Idea.
+  verify: inspection
+  severity: major
+- id: TG05
+  check: Method modules map one-to-one to challenges.
+  verify: inspection
+  severity: major
+- id: TG06
+  check: Contributions map to modules and to sections.
+  verify: inspection
+  severity: major
+- id: TG07
+  check: All four self-consistency checks pass.
+  verify: inspection
+  severity: major

@@ -1,0 +1,15 @@
+id: no-forced-tools
+version: 1
+kind: pattern
+description: Skills may describe capabilities and read tools from ck.config.json, but must never mandate a specific tool or model.
+consumers: [lint_skills]
+ignore_case: true
+rules:
+  - id: NT-en-mandate
+    severity: major
+    pattern: "\\b(must|always|only|required to)\\s+(use|run|invoke|call|open)\\s+(the\\s+)?(draw\\.?io|visio|figma|cursor|claude code|codex|gemini|nano banana|matplotlib|powerpoint|overleaf|xelatex|lualatex|pdflatex|tectonic|latexmk|word|pages|libreoffice)\\b"
+    fix: Describe the capability or read the tool from ck.config.json.
+  - id: NT-zh-mandate
+    severity: major
+    pattern: "(必须|只能|强制|一律)(使用|用|调用|打开)\\s*(draw\\.?io|visio|figma|cursor|claude code|codex|gemini|nano banana|matplotlib|powerpoint|overleaf|xelatex|lualatex|pdflatex|tectonic|latexmk|word|pages)"
+    fix: 改为描述能力要求，或从 ck.config.json 读取。

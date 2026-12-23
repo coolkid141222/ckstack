@@ -1,0 +1,14 @@
+id: latex-structure
+version: 1
+kind: checklist
+description: Structural LaTeX checks. Items with auto true are verified by scripts/lint_tex.py; the rest are answered by the agent.
+consumers: [ck-latex]
+rules:
+  - {id: LS-booktabs, auto: true, severity: major, verify: inspection, check: "Documents with tabular load booktabs and use \\toprule/\\midrule/\\bottomrule."}
+  - {id: LS-cjk, auto: true, severity: critical, verify: inspection, check: "Documents containing CJK text load ctex or xeCJK."}
+  - {id: LS-fonts, auto: true, severity: major, verify: inspection, check: "Fonts set with \\setmainfont/\\setCJKmainfont/\\setmonofont match ck.config.json fonts when a config is present."}
+  - {id: LS-caption, auto: true, severity: major, verify: inspection, check: "Every figure and table environment has a \\caption."}
+  - {id: LS-label-referenced, auto: true, severity: minor, verify: inspection, check: "Every \\label is referenced at least once."}
+  - {id: LS-graphics-exist, auto: true, severity: critical, verify: inspection, check: "Every \\includegraphics target exists."}
+  - {id: LS-template-preserved, auto: false, severity: critical, verify: inspection, check: "When a template (.tex/.cls) was provided, its class, cover and page geometry are kept unchanged."}
+  - {id: LS-pdf-reviewed, auto: false, severity: major, verify: inspection, check: "Rendered PDF pages were inspected for overfull lines, float placement and font fallback."}

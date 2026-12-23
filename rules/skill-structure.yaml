@@ -1,0 +1,53 @@
+id: skill-structure
+version: 1
+kind: structure
+description: Second-level layout enforced by tools/lint_skills.py for every skills/ck-*/ directory.
+consumers: [lint_skills]
+rules:
+  - {id: SS-prefix, severity: error, check: "skill directory name starts with ck-"}
+  - {id: SS-frontmatter, severity: error, check: "SKILL.md has YAML frontmatter with name == directory name and a description"}
+  - {id: SS-slots, severity: error, check: "top-level entries are limited to allowed_files and allowed_dirs"}
+  - {id: SS-links, severity: error, check: "every references/, scripts/, rules/, assets/, examples/ path named in SKILL.md exists"}
+  - {id: SS-py-compile, severity: error, check: "every scripts/*.py compiles"}
+  - {id: SS-upstream-license, severity: error, check: "upstream skills ship a LICENSE identical to the upstream license and are listed in NOTICE.md"}
+  - {id: SS-no-forced-tools, severity: error, check: "SKILL.md and references pass rules/no-forced-tools.yaml"}
+  - {id: SS-shared-parity, severity: error, check: "shared reference copies are identical to their canonical file"}
+  - {id: SS-use-when, severity: warn, check: "description contains a 'Use when' clause"}
+  - {id: SS-max-lines, severity: warn, check: "SKILL.md is at most max_skill_lines lines"}
+  - {id: SS-orphan-ref, severity: warn, check: "every references/*.md is named by SKILL.md or another file in the skill"}
+  - {id: SS-rule-ref, severity: warn, check: "SKILL.md lines with MUST/NEVER/必须/禁止/严禁 cite a rules/*.yaml file"}
+max_skill_lines: 80
+allowed_files: [SKILL.md, LICENSE, LICENSE-UPSTREAM.md, requirements.txt]
+allowed_dirs: [rules, scripts, references, assets, examples]
+strict_skills:
+  - ck-latex
+  - ck-presubmit
+  - ck-paper
+  - ck-intro
+  - ck-tech-paper
+  - ck-bench-paper
+  - ck-figure-advice
+  - ck-figure-reconstruct
+  - ck-research-survey
+  - ck-idea
+  - ck-rebuttal
+  - ck-vibe
+upstream:
+  source: https://github.com/HKUSTDial/Supervisor-Skills
+  license: CC BY-NC-SA 4.0
+  license_file: docs/upstream/supervisor/LICENSE
+  skills:
+    ck-presubmit: skills/pre-submission-reviewer
+    ck-paper: [skills/paper-writer, skills/paper-polish]
+    ck-intro: skills/intro-drafter
+    ck-tech-paper: skills/tech-paper-template
+    ck-bench-paper: skills/benchmark-paper-template
+    ck-figure-advice: skills/figure-designer
+    ck-figure-reconstruct: others/drawio-reconstruction
+    ck-research-survey: skills/deep-research
+    ck-idea: skills/idea-evaluator
+    ck-rebuttal: others/rebuttal-guidance
+    ck-vibe: skills/vibe-research-workflow
+shared_references:
+  ck-paper/references/evidence-discipline.md: [ck-intro/references/evidence-discipline.md]
+  ck-paper/references/prose-delivery.md: [ck-intro/references/prose-delivery.md]

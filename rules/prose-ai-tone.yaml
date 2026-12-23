@@ -1,0 +1,21 @@
+id: prose-ai-tone
+version: 1
+kind: pattern
+description: AI-tone vocabulary, inflated claims and filler. Adapted from Supervisor-Skills ai-tone-guardrails and forbidden-patterns (CC BY-NC-SA 4.0).
+consumers: [ck-writing, ck-paper, ck-intro, ck-presubmit]
+ignore_case: true
+rules:
+  - {id: AT-em-dash, severity: major, pattern: "(?<!\u2014)\u2014(?!\u2014)", fix: "Use a comma, colon or period; the Chinese double dash is allowed."}
+  - {id: AT-grandiose, severity: minor, escalate: {count: 3, severity: major}, pattern: "\\b(stands as a testament|is a testament to|pivotal moment|evolving landscape|reflects a broader|setting the stage|marking a shift)\\b", fix: Replace with concrete facts.}
+  - {id: AT-marketing, severity: minor, escalate: {count: 3, severity: major}, pattern: "\\b(boasts|vibrant|profound|nestled|in the heart of|groundbreaking|breathtaking)\\b", fix: Delete.}
+  - {id: AT-vague-source, severity: major, pattern: "\\b(industry reports suggest|observers have cited|experts argue)\\b", fix: Name the source or delete.}
+  - {id: AT-ai-words, severity: minor, escalate: {count: 3, severity: major}, pattern: "\\b(delve|intricate|tapestry|underscore[sd]?|garner|leverag(e|es|ed|ing)|empower|encompass(es)?|stems from|pave the way for|notably|yielding|at its essence|impede)\\b", fix: Use a plain verb.}
+  - {id: AT-copula, severity: minor, escalate: {count: 3, severity: major}, pattern: "\\b(serves as|stands as)\\b", fix: Use is / are.}
+  - {id: AT-parallelism, severity: minor, pattern: "\\bnot only\\b.{0,80}\\bbut also\\b|\\bit is not just\\b", fix: State the point directly.}
+  - {id: AT-chat, severity: major, pattern: "\\b(great question|i hope this helps|as of my last update|you are absolutely right)\\b", fix: Delete.}
+  - {id: AT-filler, severity: minor, pattern: "\\b(in order to|due to the fact that|could potentially)\\b", fix: "to / because / may"}
+  - {id: AT-hyperbole-en, severity: major, pattern: "\\b(revolutionary|unprecedented|pioneering|transformative|extraordinary|exceptional|remarkable|breakthrough|new paradigm|conclusively|perfectly)\\b", fix: State the measured result and its setting.}
+  - {id: AT-superlative-en, severity: major, pattern: "\\b(is|are) (the )?(state-of-the-art|superior|the best)\\b|\\bbeats all\\b|\\bwe solve the problem of\\b", fix: "Name the benchmark, metric and margin."}
+  - {id: AT-hyperbole-zh, severity: major, pattern: "碾压|遥遥领先|颠覆性|完美(地)?(解决|实现|达到)|(业界|国内|世界|全球)首次|唯一(的)?(方法|方案|解决方案)", fix: 改为具体指标、数据集与提升幅度。}
+  - {id: AT-zh-filler, severity: minor, pattern: "随着.{0,12}飞速发展|智能化浪潮|数字化浪潮|坚实基石|深度赋能|闭环支撑|全方位赋能|综上所述|由此可见", fix: 删除套话。}
+  - {id: AT-placeholder, severity: critical, pattern: "\\bTODO\\b|\\bTBD\\b|XXXXXX|附上代码", fix: Replace placeholders with real content.}

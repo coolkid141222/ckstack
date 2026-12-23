@@ -1,0 +1,27 @@
+id: prose-review
+version: 1
+kind: checklist
+description: >-
+  Semantic review that regex cannot do, answered by an independent read-only
+  reviewer subagent with no authoring history. Input: numbered plain text
+  (lint_docx.py --extract-text or the .tex/.md source). Every non-na answer
+  must quote a location tag such as [P12], [T3R2C1] or file.tex:40.
+  Adapted in part from Supervisor-Skills evidence-discipline, red flags and
+  ai-tone guidance (CC BY-NC-SA 4.0).
+consumers: [ck-writing, ck-paper, ck-intro, ck-presubmit]
+evidence_pattern: "\\[(P|T)\\d+[^\\]]*\\]|[\\w./-]+\\.(tex|md|txt):\\d+"
+rules:
+  - {id: PR01, severity: critical, verify: inspection, check: "Every factual claim traces to the author's materials, verified retrieval, or number-free common knowledge."}
+  - {id: PR02, severity: critical, verify: inspection, check: "No invented magnitudes, mechanisms, scenarios, cases, identifiers or table values."}
+  - {id: PR03, severity: major, verify: inspection, check: "Claim strength matches evidence; superlatives are bound to a named benchmark, metric or setting."}
+  - {id: PR04, severity: major, verify: inspection, check: "No hedge or disclaimer stands in for evidence (stated facts are not softened into maybes)."}
+  - {id: PR05, severity: major, verify: inspection, check: "Nothing describes what was not done or narrows the scope defensively, including paraphrased forms the regex rules miss."}
+  - {id: PR06, severity: major, verify: inspection, skip_if_config: writing.allow_limitations, check: "No unsolicited weaknesses, limitations or self-deprecation of the authors' own work."}
+  - {id: PR07, severity: major, verify: inspection, check: "Design choices are stated as choices with their effect, not blamed on time, environment or version constraints."}
+  - {id: PR08, severity: major, verify: inspection, check: "Measured results and planned or expected results are phrased differently and never mixed."}
+  - {id: PR09, severity: major, verify: inspection, check: "Edits preserve the author's meaning; no fact, number or claim was changed by rewording."}
+  - {id: PR10, severity: major, verify: inspection, check: "Contributions, challenges and modules align, and any running example stays consistent (na for non-paper reports)."}
+  - {id: PR11, severity: major, verify: inspection, check: "Prior work is described specifically and fairly."}
+  - {id: PR12, severity: major, verify: inspection, check: "No internal planning, checklist ritual or reviewer notes leak into the delivered text."}
+  - {id: PR13, severity: minor, verify: inspection, check: "One name per object; no synonym cycling."}
+  - {id: PR14, severity: minor, verify: inspection, check: "No forced triads, fake ranges, negative parallelism or headings that only restate themselves."}

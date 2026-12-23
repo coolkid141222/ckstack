@@ -1,0 +1,60 @@
+id: figure-gate
+version: 1
+kind: checklist
+description: Figure design gate and universal audit (adapted from figure-designer).
+consumers:
+- ck-figure-advice
+rules:
+- id: FG01
+  check: Paradigm matches figure type (motivated example is not a pipeline; overview is not a bar chart).
+  verify: inspection
+  severity: major
+- id: FG02
+  check: Layout sketch is concrete enough to draw from.
+  verify: inspection
+  severity: major
+- id: FG03
+  check: Labels are real entity names, not placeholders.
+  verify: inspection
+  severity: major
+- id: FG04
+  check: Tool suggestion matches figure complexity and respects ck.config.json.
+  verify: inspection
+  severity: major
+- id: FG05
+  check: Universal rule audit ran; no CRITICAL violation left (vision rules need an image).
+  verify: inspection
+  severity: major
+- id: FG06
+  check: Motivated example reuses the Introduction running example.
+  verify: user
+  severity: major
+- id: FG07
+  check: Experimental chart type matches data type (line for time series, grouped bar for methods, scatter
+    for trade-offs).
+  verify: inspection
+  severity: major
+- id: FG08
+  check: Vector format.
+  verify: inspection
+  severity: major
+- id: FG09
+  check: Readable font size.
+  verify: inspection
+  severity: major
+- id: FG10
+  check: Colour-blind safe palette.
+  verify: inspection
+  severity: major
+- id: FG11
+  check: Self-contained caption.
+  verify: inspection
+  severity: major
+- id: FG12
+  check: Honest axis range where applicable.
+  verify: inspection
+  severity: major
+- id: FG13
+  check: No chartjunk (3D, shadows, decorative gradients, heavy grids, title duplicating caption).
+  verify: inspection
+  severity: major

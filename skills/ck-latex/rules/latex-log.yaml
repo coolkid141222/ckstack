@@ -1,0 +1,14 @@
+id: latex-log
+version: 1
+kind: pattern
+description: Compile-log rules applied to the engine .log file after every build.
+consumers: [ck-latex]
+ignore_case: false
+rules:
+  - {id: LL-error, severity: critical, pattern: "^! ", fix: Fix the reported error; the PDF is not trustworthy.}
+  - {id: LL-undefined-cs, severity: critical, pattern: "Undefined control sequence", fix: Define the macro or load its package.}
+  - {id: LL-missing-glyph, severity: critical, pattern: "Missing character: There is no", fix: Use a font from ck.config.json that covers the glyph.}
+  - {id: LL-undefined-ref, severity: major, pattern: "(Reference|Citation) `[^']+' on page \\d+ undefined", fix: Add the label or bib entry and rebuild.}
+  - {id: LL-font-warning, severity: major, pattern: "Font Warning|font .* not (found|loadable)", fix: Install or reconfigure the font named in ck.config.json.}
+  - {id: LL-overfull, severity: minor, escalate: {count: 5, severity: major}, pattern: "Overfull \\\\hbox \\((\\d{2,}|[3-9])\\.\\d+pt too wide\\)", fix: Rephrase or allow hyphenation; do not shrink fonts.}
+  - {id: LL-rerun, severity: minor, pattern: "Rerun to get (cross-references|outlines) right|Label\\(s\\) may have changed", fix: Rebuild until stable.}

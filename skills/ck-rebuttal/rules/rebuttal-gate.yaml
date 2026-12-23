@@ -1,0 +1,39 @@
+id: rebuttal-gate
+version: 1
+kind: checklist
+description: Rebuttal guidance completeness (adapted from rebuttal-guidance references/checklist.md).
+consumers:
+- ck-rebuttal
+rules:
+- id: RG01
+  check: Every W/Q in the input has a guidance block.
+  verify: inspection
+  severity: critical
+- id: RG02
+  check: Every concern has a type label.
+  verify: inspection
+  severity: major
+- id: RG03
+  check: Matched mindset cluster and confidence are stated.
+  verify: inspection
+  severity: major
+- id: RG04
+  check: Every concern has a recommended strategy dimension.
+  verify: inspection
+  severity: major
+- id: RG05
+  check: No fabricated experiment numbers.
+  verify: inspection
+  severity: critical
+- id: RG06
+  check: Clarification and new-experiment concerns are separated.
+  verify: inspection
+  severity: major
+- id: RG07
+  check: Defensive phrasing is flagged in tone advice (rules/rebuttal-tone.yaml).
+  verify: inspection
+  severity: major
+- id: RG08
+  check: Overpromise risk is flagged for high-risk items.
+  verify: inspection
+  severity: major

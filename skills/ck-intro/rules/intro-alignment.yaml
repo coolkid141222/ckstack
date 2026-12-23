@@ -1,0 +1,31 @@
+id: intro-alignment
+version: 1
+kind: checklist
+description: Alignment checks run before any Introduction prose is written (adapted from intro-drafter).
+consumers:
+- ck-intro
+rules:
+- id: IA01
+  check: The Paragraph 1 running example reappears in Paragraph 5 or 6.
+  verify: inspection
+  severity: major
+- id: IA02
+  check: Every challenge answers an existing-work limitation or a hard constraint.
+  verify: inspection
+  severity: major
+- id: IA03
+  check: The goal aligns with contribution 1.
+  verify: inspection
+  severity: major
+- id: IA04
+  check: Challenges map one-to-one to method modules.
+  verify: inspection
+  severity: major
+- id: IA05
+  check: Contributions number three or four, each tied to a section.
+  verify: inspection
+  severity: major
+- id: IA06
+  check: No vague contribution such as 'extensive experiments'.
+  verify: inspection
+  severity: major

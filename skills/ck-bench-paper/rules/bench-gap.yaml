@@ -1,0 +1,29 @@
+id: bench-gap
+version: 1
+kind: checklist
+description: Research-gap substance checks, extracted from references/gap-analysis.md.
+source: references/gap-analysis.md
+consumers:
+- ck-bench-paper
+rules:
+- id: BG01
+  section: 'Step 3: Validate the Gap'
+  check: '**Practical impact**: Real users or applications encounter this problem'
+  verify: inspection
+  severity: major
+- id: BG02
+  section: 'Step 3: Validate the Gap'
+  check: '**Measurable**: The gap can be quantified with concrete metrics, not just described qualitatively'
+  verify: inspection
+  severity: major
+- id: BG03
+  section: 'Step 3: Validate the Gap'
+  check: '**Non-trivial**: Existing benchmarks cannot be trivially extended to cover it (adding a few
+    samples is not enough)'
+  verify: inspection
+  severity: major
+- id: BG04
+  section: 'Step 3: Validate the Gap'
+  check: '**Actionable**: Identifying this gap opens concrete research directions for model improvement'
+  verify: inspection
+  severity: major

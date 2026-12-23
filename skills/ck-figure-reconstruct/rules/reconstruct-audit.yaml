@@ -1,0 +1,51 @@
+id: reconstruct-audit
+version: 1
+kind: checklist
+description: Blocking defects checked against the reference before delivery (adapted from drawio-reconstruction).
+consumers:
+- ck-figure-reconstruct
+rules:
+- id: RA01
+  check: No missing visible element.
+  verify: inspection
+  severity: critical
+- id: RA02
+  check: No generic substitute icon.
+  verify: inspection
+  severity: major
+- id: RA03
+  check: Icon/artwork style, stroke, scale and detail match.
+  verify: inspection
+  severity: major
+- id: RA04
+  check: Curves, loops, dashed paths, arrow routes, arrowheads and connector layering match.
+  verify: inspection
+  severity: major
+- id: RA05
+  check: Title/body font size, weight, line breaks, colour and alignment match.
+  verify: inspection
+  severity: major
+- id: RA06
+  check: No text overlap, clipping, border touching or new wrapping.
+  verify: inspection
+  severity: major
+- id: RA07
+  check: Panel/card size, corner radius, shadow, border and spacing match.
+  verify: inspection
+  severity: major
+- id: RA08
+  check: Background, gradient/grid/texture and page boundary match.
+  verify: inspection
+  severity: major
+- id: RA09
+  check: No crop seam, blur, halo, bad transparency or neighbouring content inside crops.
+  verify: inspection
+  severity: major
+- id: RA10
+  check: Exported preview was compared against the reference, not only script checks.
+  verify: inspection
+  severity: critical
+- id: RA11
+  check: No inventory item remains needs-fix.
+  verify: inspection
+  severity: critical

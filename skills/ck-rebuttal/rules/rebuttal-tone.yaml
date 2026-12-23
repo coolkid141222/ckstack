@@ -1,0 +1,24 @@
+id: rebuttal-tone
+version: 1
+kind: pattern
+description: Rebuttal tone red lines (adapted from rebuttal-guidance references/checklist.md).
+consumers:
+- ck-rebuttal
+ignore_case: true
+rules:
+- id: RT-attack
+  severity: major
+  pattern: \byou (misunderstood|missed)\b|\bthis is trivial\b
+  fix: Restate the point with evidence.
+- id: RT-empty-intensifier
+  severity: minor
+  pattern: \b(significantly|clearly|undoubtedly)\b
+  fix: Attach a number or delete.
+- id: RT-future-dodge
+  severity: major
+  pattern: \b(will|shall) (fully )?address .{0,30}future work\b
+  fix: Give the concrete action taken now.
+- id: RT-over-apology
+  severity: minor
+  pattern: \bsincerely apologi[sz]e\b
+  fix: Acknowledge briefly and move to the fix.
